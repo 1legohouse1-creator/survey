@@ -75,8 +75,8 @@ def survey_page():
     return render_template('survey.html', volunteers=v_list)
 
 # [수정] 관리자 페이지
-@app.route('/admin_panel')
 @app.route('/survey/admin_panel')
+@app.route('/survey/admin_panel/')
 def admin_panel():
     try:
         with sqlite3.connect(DB_PATH) as conn:
