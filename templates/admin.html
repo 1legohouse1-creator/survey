@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>QI 관제탑</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #1B4965;
+            --bg: #F0F4F8;
+        }
+
+        body {
+            background-color: var(--bg);
+            font-family: 'Pretendard', sans-serif;
+        }
+
+        .header-panel {
+            background: linear-gradient(135deg, var(--primary) 0%, #274C77 100%);
+            color: #fff;
+            padding: 25px;
+            border-radius: 0 0 20px 20px;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-tabs .nav-link {
+            color: #666;
+            font-weight: bold;
+            border: none;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--primary) !important;
+            border-bottom: 3px solid var(--primary);
+            background: none;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .chart-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .container-custom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .v-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            border: 1px solid #eee;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header-panel">
+        <h1 class="h4 fw-bold mb-3">🏥 자원봉사자 실시간 관제 시스템</h1>
+        <div class="row g-2 justify-content-center" style="max-width: 800px; margin: 0 auto;">
+            <div class="col-6">
+                <div class="stat-card"><small>총 관찰</small>
+                    <div class="h5 fw-bold m-0">{{ total }}건</div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="stat-card"><small>평균 확인율</small>
+                    <div class="h5 fw-bold m-0">{{ rate }}%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-custom">
+        <ul class="nav nav-tabs mb-4" id="myTab" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#monitor">📡
+                    모니터링</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#analysis">📊
+                    상세분석</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#settings">⚙️ 설정
+                    (봉사자/목표)</button></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="monitor">
+                <div class="row g-3">
+                    {% for v in v_stats %}
+                    <div class="col-lg-3 col-md-4 col-6">
+                        <div class="v-card" onclick="showDetail('{{ v.name }}')">
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-bold">{{ v.name }}</span>
+                                <span class="badge bg-primary rounded-pill">{{ v.total }}건</span>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary w-100 mt-3">상세</button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="tab-pane fade" id="analysis">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="chart-box">
+                            <h6>부서 준수율</h6>
+                            <div class="chart-wrapper"><canvas id="c_dept"></canvas></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="chart-box">
+                            <h6>직군 준수율</h6>
+                            <div class="chart-wrapper"><canvas id="c_job"></canvas></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="chart-box">
+                            <h6>시점 준수율</h6>
+                            <div class="chart-wrapper"><canvas id="c_time"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="settings">
+                <div class="row g-4">
+                    <div class="col-md-5">
+                        <div class="bg-white p-4 rounded shadow-sm border">
+                            <form action="/add_v" method="POST">
+                                <label class="small fw-bold">봉사자 이름</label><input type="text" name="name"
+                                    class="form-control mb-3" required>
+                                <label class="small fw-bold">대분류</label><select id="sel_root" class="form-select mb-3"
+                                    onchange="changeRoot()"></select>
+                                <label class="small fw-bold">동 선택</label><select id="sel_bd" class="form-select mb-3"
+                                    onchange="changeBd()"></select>
+                                <label class="small fw-bold">상세 유닛 (다중선택: Ctrl+클릭)</label><select name="unit"
+                                    id="sel_unit" class="form-select mb-3" multiple style="height:150px"
+                                    required></select>
+                                <button type="submit" class="btn btn-primary w-100">등록</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="bg-white p-4 rounded shadow-sm border" style="max-height:600px; overflow-y:auto">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>동</th>
+                                        <th>부서</th>
+                                        <th>목표</th>
+                                        <th>V</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for u in units %}
+                                    <tr>
+                                        <td>{{ u.building }}</td>
+                                        <td>{{ u.unit_name }}</td>
+                                        <form action="/update_quota" method="POST"><input type="hidden" name="unit_name"
+                                                value="{{ u.unit_name }}">
+                                            <td><input type="number" name="target_count"
+                                                    class="form-control form-control-sm" value="{{ u.target_count }}">
+                                            </td>
+                                            <td><button type="submit" class="btn btn-sm btn-dark">V</button></td>
+                                        </form>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="detailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="mTitle"></h5><button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="mBody"></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const unitData = {{ json_units | tojson | safe }};
+        const elRoot = document.getElementById('sel_root');
+        const elBd = document.getElementById('sel_bd');
+        const elUnit = document.getElementById('sel_unit');
+        function initSelect() {
+            const roots = [...new Set(unitData.map(d => d.root))].sort();
+            elRoot.innerHTML = roots.map(r => `<option value="${r}">${r}</option>`).join('');
+            changeRoot();
+        }
+        function changeRoot() {
+            const buildings = [...new Set(unitData.filter(d => d.root === elRoot.value).map(d => d.building))].sort();
+            elBd.innerHTML = buildings.map(b => `<option value="${b}">${b}</option>`).join('');
+            changeBd();
+        }
+        function changeBd() {
+            const units = unitData.filter(d => d.root === elRoot.value && d.building === elBd.value).map(d => d.unit).sort();
+            elUnit.innerHTML = units.map(u => `<option value="${u}">${u}</option>`).join('');
+        }
+        window.onload = initSelect;
+        const dc = {{ dept_comp | tojson | safe }}, jc = {{ job_comp | tojson | safe }}, tc = {{ time_comp | tojson | safe }};
+        function draw(id, data, color) {
+            new Chart(document.getElementById(id), {
+                type: 'bar', data: { labels: data.map(x => x.label), datasets: [{ data: data.map(x => x.rate), backgroundColor: color }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100 } } }
+            });
+        }
+        draw('c_dept', dc, '#5FA8D3'); draw('c_job', jc, '#274C77'); drawBar = draw; drawBar('c_time', tc, '#118AB2');
+        const allUnits = {{ units | tojson | safe }};
+        function showDetail(vName) {
+            const modal = new bootstrap.Modal(document.getElementById('detailModal'));
+            document.getElementById('mTitle').innerText = vName + " 실적";
+            const myUnits = allUnits.filter(u => u.assigned_vols && u.assigned_vols.includes(vName));
+            let html = '<table class="table small"><thead><tr><th>부서</th><th>실적</th><th>율</th></tr></thead><tbody>';
+            myUnits.forEach(u => { html += `<tr><td>${u.unit_name}</td><td>${u.current_count}/${u.target_count}</td><td>${u.rate}%</td></tr>`; });
+            modal.show(); document.getElementById('mBody').innerHTML = html + '</tbody></table>';
+        }
+    </script>
+</body>
+
+</html>

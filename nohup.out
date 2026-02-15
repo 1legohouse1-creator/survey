@@ -1,0 +1,878 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 12:34:03] "GET /survey HTTP/1.1" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 12:50:56] "GET /survey/ HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:27:03] "GET /survey/ HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:27:07] "GET /survey/ HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:27:07] "GET /survey/ HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:27:07] "GET /survey/ HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:27:08] "GET /survey/ HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:27:08] "GET /survey/ HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:27:49] "GET /survey/ HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:27:50] "GET /survey/ HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:27:50] "GET /survey/ HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:27:50] "GET /survey/ HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:27:50] "GET /survey/ HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:27:51] "GET /survey/ HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:27:51] "GET /survey/ HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:27:51] "GET /survey/ HTTP/1.0" 200 -
+  File "/var/www/survey/app.py", line 45
+    with sqlite3.connect('safety.db') as conn:
+TabError: inconsistent use of tabs and spaces in indentation
+  File "/var/www/survey/app.py", line 45
+    with sqlite3.connect('safety.db') as conn:
+TabError: inconsistent use of tabs and spaces in indentation
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 13:36:09] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:40:40] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:40:43] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:41:13] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:41:15] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:41:17] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:42:02] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:42:02] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:42:03] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:42:03] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:42:03] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:42:04] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:42:04] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 13:42:05] "GET / HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 13:42:21] "GET / HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 13:58:43] "GET / HTTP/1.0" 200 -
+[2026-02-14 13:59:18,747] ERROR in app: Exception on / [POST]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 35, in survey
+    conn.execute('''INSERT INTO surveys (v_name, dept_cat, building, unit, job_cat, job_sub,
+sqlite3.OperationalError: table surveys has no column named procedure_name
+127.0.0.1 - - [14/Feb/2026 13:59:18] "POST / HTTP/1.0" 500 -
+127.0.0.1 - - [14/Feb/2026 13:59:42] "GET / HTTP/1.0" 200 -
+[2026-02-14 14:00:37,491] ERROR in app: Exception on / [POST]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 35, in survey
+    conn.execute('''INSERT INTO surveys (v_name, dept_cat, building, unit, job_cat, job_sub,
+sqlite3.OperationalError: table surveys has no column named procedure_name
+127.0.0.1 - - [14/Feb/2026 14:00:37] "POST / HTTP/1.0" 500 -
+[2026-02-14 14:05:19,076] ERROR in app: Exception on / [POST]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 35, in survey
+    request.form.get('job_cat'),
+sqlite3.OperationalError: table surveys has no column named procedure_name
+127.0.0.1 - - [14/Feb/2026 14:05:19] "POST / HTTP/1.0" 500 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 14:05:58] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:06:03] "GET / HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 14:11:37] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:11:38] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:11:38] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:11:38] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:15:56] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:15:57] "GET / HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 14:16:55] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:18:41] "POST / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:18:43] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:21:35] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:21:36] "GET / HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 14:21:57] "GET / HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 14:31:16] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:35:29] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:35:31] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:35:32] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:35:33] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:35:34] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:35:34] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 14:35:34] "GET / HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 14:36:26] "GET / HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 14:46:44] "GET /admin HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 14:55:16] "GET /admin HTTP/1.0" 200 -
+Traceback (most recent call last):
+  File "/var/www/survey/app.py", line 157, in <module>
+    init_db()
+  File "/var/www/survey/app.py", line 48, in init_db
+    conn.executemany('INSERT OR IGNORE INTO quotas (unit_name, parent_dept) VALUES (?, ?)', units)
+sqlite3.OperationalError: table quotas has no column named unit_name
+Traceback (most recent call last):
+  File "/var/www/survey/app.py", line 157, in <module>
+    init_db()
+  File "/var/www/survey/app.py", line 48, in init_db
+    conn.executemany('INSERT OR IGNORE INTO quotas (unit_name, parent_dept) VALUES (?, ?)', units)
+sqlite3.OperationalError: table quotas has no column named unit_name
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 15:04:54] "GET /admin HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 15:10:57] "GET /admin HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 15:10:58] "GET /admin HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 15:18:11] "GET /admin HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 15:20:22] "GET /admin HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 15:20:49] "POST /admin/add_volunteer HTTP/1.0" 302 -
+127.0.0.1 - - [14/Feb/2026 15:21:04] "POST /admin/add_volunteer HTTP/1.0" 302 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 15:23:12] "GET /admin HTTP/1.0" 404 -
+127.0.0.1 - - [14/Feb/2026 15:23:15] "GET /admin HTTP/1.0" 404 -
+127.0.0.1 - - [14/Feb/2026 15:23:33] "GET /admin HTTP/1.0" 404 -
+127.0.0.1 - - [14/Feb/2026 15:23:34] "GET /admin HTTP/1.0" 404 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 15:23:45] "GET /admin HTTP/1.0" 404 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+[2026-02-14 15:26:04,215] ERROR in app: Exception on /admin_panel [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 94, in admin_panel
+    return render_template('admin.html', total_count=total, total_compliance=compliance, volunteers=v_list, duplicate_check=duplicates, dept_rows=dept_data, comp_dept_labels=c_dept_l, comp_dept_values=c_dept_v, comp_job_labels=c_job_l, comp_job_values=c_job_v, comp_timing_labels=c_time_l, comp_timing_values=c_time_v)
+  File "/usr/local/lib/python3.10/dist-packages/flask/templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "/usr/local/lib/python3.10/dist-packages/flask/templating.py", line 131, in _render
+    rv = template.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/survey/templates/admin.html", line 41, in top-level template code
+    <a href="{{ url_for('survey') }}" class="btn btn-outline-light btn-sm">설문지 페이지</a>
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+  File "/usr/local/lib/python3.10/dist-packages/werkzeug/routing/map.py", line 924, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'survey'. Did you mean 'survey_page' instead?
+127.0.0.1 - - [14/Feb/2026 15:26:04] "GET /admin_panel HTTP/1.0" 500 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+[2026-02-14 15:28:00,281] ERROR in app: Exception on /admin_panel [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 97, in admin_panel
+    return render_template('admin.html', total_count=total, total_compliance=compliance, volunteers=v_list, duplicate_check=duplicates, dept_rows=dept_data, comp_dept_labels=c_dept_l, comp_dept_values=c_dept_v, comp_job_labels=c_job_l, comp_job_values=c_job_v, comp_timing_labels=c_time_l, comp_timing_values=c_time_v)
+  File "/usr/local/lib/python3.10/dist-packages/flask/templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "/usr/local/lib/python3.10/dist-packages/flask/templating.py", line 131, in _render
+    rv = template.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/survey/templates/admin.html", line 41, in top-level template code
+    <a href="{{ url_for('survey') }}" class="btn btn-outline-light btn-sm">설문지 페이지</a>
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+  File "/usr/local/lib/python3.10/dist-packages/werkzeug/routing/map.py", line 924, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'survey'. Did you mean 'survey_page' instead?
+127.0.0.1 - - [14/Feb/2026 15:28:00] "GET /admin_panel HTTP/1.0" 500 -
+[2026-02-14 15:28:01,515] ERROR in app: Exception on /admin_panel [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 97, in admin_panel
+    return render_template('admin.html', total_count=total, total_compliance=compliance, volunteers=v_list, duplicate_check=duplicates, dept_rows=dept_data, comp_dept_labels=c_dept_l, comp_dept_values=c_dept_v, comp_job_labels=c_job_l, comp_job_values=c_job_v, comp_timing_labels=c_time_l, comp_timing_values=c_time_v)
+  File "/usr/local/lib/python3.10/dist-packages/flask/templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "/usr/local/lib/python3.10/dist-packages/flask/templating.py", line 131, in _render
+    rv = template.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/survey/templates/admin.html", line 41, in top-level template code
+    <a href="{{ url_for('survey') }}" class="btn btn-outline-light btn-sm">설문지 페이지</a>
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+  File "/usr/local/lib/python3.10/dist-packages/werkzeug/routing/map.py", line 924, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'survey'. Did you mean 'survey_page' instead?
+127.0.0.1 - - [14/Feb/2026 15:28:01] "GET /admin_panel HTTP/1.0" 500 -
+[2026-02-14 15:28:01,873] ERROR in app: Exception on /admin_panel [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 97, in admin_panel
+    return render_template('admin.html', total_count=total, total_compliance=compliance, volunteers=v_list, duplicate_check=duplicates, dept_rows=dept_data, comp_dept_labels=c_dept_l, comp_dept_values=c_dept_v, comp_job_labels=c_job_l, comp_job_values=c_job_v, comp_timing_labels=c_time_l, comp_timing_values=c_time_v)
+  File "/usr/local/lib/python3.10/dist-packages/flask/templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "/usr/local/lib/python3.10/dist-packages/flask/templating.py", line 131, in _render
+    rv = template.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/survey/templates/admin.html", line 41, in top-level template code
+    <a href="{{ url_for('survey') }}" class="btn btn-outline-light btn-sm">설문지 페이지</a>
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+  File "/usr/local/lib/python3.10/dist-packages/werkzeug/routing/map.py", line 924, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'survey'. Did you mean 'survey_page' instead?
+127.0.0.1 - - [14/Feb/2026 15:28:01] "GET /admin_panel HTTP/1.0" 500 -
+[2026-02-14 15:28:02,064] ERROR in app: Exception on /admin_panel [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 97, in admin_panel
+    return render_template('admin.html', total_count=total, total_compliance=compliance, volunteers=v_list, duplicate_check=duplicates, dept_rows=dept_data, comp_dept_labels=c_dept_l, comp_dept_values=c_dept_v, comp_job_labels=c_job_l, comp_job_values=c_job_v, comp_timing_labels=c_time_l, comp_timing_values=c_time_v)
+  File "/usr/local/lib/python3.10/dist-packages/flask/templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "/usr/local/lib/python3.10/dist-packages/flask/templating.py", line 131, in _render
+    rv = template.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/survey/templates/admin.html", line 41, in top-level template code
+    <a href="{{ url_for('survey') }}" class="btn btn-outline-light btn-sm">설문지 페이지</a>
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+  File "/usr/local/lib/python3.10/dist-packages/werkzeug/routing/map.py", line 924, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'survey'. Did you mean 'survey_page' instead?
+127.0.0.1 - - [14/Feb/2026 15:28:02] "GET /admin_panel HTTP/1.0" 500 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 15:35:36] "GET /admin HTTP/1.0" 404 -
+127.0.0.1 - - [14/Feb/2026 15:35:38] "GET / HTTP/1.0" 404 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 15:37:17] "GET / HTTP/1.0" 404 -
+127.0.0.1 - - [14/Feb/2026 15:37:19] "GET /admin HTTP/1.0" 404 -
+127.0.0.1 - - [14/Feb/2026 15:37:28] "GET /admin_panel HTTP/1.0" 404 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 15:40:53] "GET /admin_panel HTTP/1.0" 404 -
+127.0.0.1 - - [14/Feb/2026 15:40:55] "GET / HTTP/1.0" 404 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 15:44:00] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 15:44:02] "GET /admin_panel HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 15:47:54] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 15:47:56] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 15:49:28] "GET /admin_panel HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 15:49:39] "GET /admin_panel HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 15:53:05] "GET /admin_panel HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 16:00:11] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 16:00:12] "GET / HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 16:03:53] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 16:03:59] "GET /admin_panel HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 16:13:04] "GET /admin_panel HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 16:16:01] "GET /admin_panel HTTP/1.0" 200 -
+[2026-02-14 16:23:35,797] ERROR in app: Exception on / [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 88, in survey_page
+    volunteers = conn.execute('SELECT name, assigned_unit FROM volunteers ORDER BY name').fetchall()
+sqlite3.OperationalError: no such table: volunteers
+65.49.1.162 - - [14/Feb/2026 16:23:35] "GET / HTTP/1.1" 500 -
+65.49.1.167 - - [14/Feb/2026 16:23:49] "GET /favicon.ico HTTP/1.1" 404 -
+[2026-02-14 16:23:54,722] ERROR in app: Exception on / [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 88, in survey_page
+    volunteers = conn.execute('SELECT name, assigned_unit FROM volunteers ORDER BY name').fetchall()
+sqlite3.OperationalError: no such table: volunteers
+65.49.1.165 - - [14/Feb/2026 16:23:54] "GET http://api.ipify.org/?format=json HTTP/1.1" 500 -
+65.49.1.170 - - [14/Feb/2026 16:24:00] "CONNECT www.shadowserver.org:443 HTTP/1.1" 404 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+[2026-02-14 16:57:34,172] ERROR in app: Exception on /admin_panel [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 98, in admin_panel
+    dept_rows = conn.execute('''
+sqlite3.OperationalError: no such table: quotas
+127.0.0.1 - - [14/Feb/2026 16:57:34] "GET /admin_panel HTTP/1.0" 500 -
+[2026-02-14 16:57:36,379] ERROR in app: Exception on / [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 88, in survey_page
+    volunteers = conn.execute('SELECT name, assigned_unit FROM volunteers ORDER BY name').fetchall()
+sqlite3.OperationalError: no such table: volunteers
+127.0.0.1 - - [14/Feb/2026 16:57:36] "GET / HTTP/1.0" 500 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 16:58:24] "GET / HTTP/1.0" 200 -
+[2026-02-14 16:58:25,892] ERROR in app: Exception on /admin_panel [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 144, in admin_panel
+    return render_template('admin.html', total_count=total, total_compliance=compliance,
+  File "/usr/local/lib/python3.10/dist-packages/flask/templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 771, in compile
+    self.handle_exception(source=source_hint)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/survey/templates/admin.html", line 218, in template
+    data: {{ fail_stats | safe }
+jinja2.exceptions.TemplateSyntaxError: unexpected '}'
+127.0.0.1 - - [14/Feb/2026 16:58:25] "GET /admin_panel HTTP/1.0" 500 -
+[2026-02-14 16:58:27,206] ERROR in app: Exception on /admin_panel [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 144, in admin_panel
+    return render_template('admin.html', total_count=total, total_compliance=compliance,
+  File "/usr/local/lib/python3.10/dist-packages/flask/templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 771, in compile
+    self.handle_exception(source=source_hint)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/survey/templates/admin.html", line 218, in template
+    data: {{ fail_stats | safe }
+jinja2.exceptions.TemplateSyntaxError: unexpected '}'
+127.0.0.1 - - [14/Feb/2026 16:58:27] "GET /admin_panel HTTP/1.0" 500 -
+[2026-02-14 16:58:27,487] ERROR in app: Exception on /admin_panel [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 144, in admin_panel
+    return render_template('admin.html', total_count=total, total_compliance=compliance,
+  File "/usr/local/lib/python3.10/dist-packages/flask/templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 771, in compile
+    self.handle_exception(source=source_hint)
+  File "/usr/local/lib/python3.10/dist-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/survey/templates/admin.html", line 218, in template
+    data: {{ fail_stats | safe }
+jinja2.exceptions.TemplateSyntaxError: unexpected '}'
+127.0.0.1 - - [14/Feb/2026 16:58:27] "GET /admin_panel HTTP/1.0" 500 -
+[2026-02-14 17:02:42,562] ERROR in app: Exception on /admin_panel [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "/var/www/survey/app.py", line 98, in admin_panel
+    # 유닛 정렬 (LENGTH 추가로 6층 < 11층 해결)
+sqlite3.OperationalError: no such table: quotas
+127.0.0.1 - - [14/Feb/2026 17:02:42] "GET /admin_panel HTTP/1.0" 500 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 17:03:05] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:03:13] "GET / HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 17:05:27] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:05:28] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:05:29] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:05:29] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:05:29] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:05:35] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:05:37] "GET / HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 17:07:51] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:07:52] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:07:52] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:07:52] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:07:52] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:08:04] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:08:06] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:08:07] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:08:11] "GET /admin_panel HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 17:12:13] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:12:14] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:12:14] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:12:14] "GET /admin_panel HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 17:15:28] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:15:29] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:15:29] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:15:29] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:15:29] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:15:35] "GET / HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 17:22:11] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:22:12] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [14/Feb/2026 17:22:12] "GET /admin_panel HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 17:29:23] "GET /admin_panel HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 17:34:30] "GET /admin_panel HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 17:47:39] "GET /admin_panel HTTP/1.0" 200 -
+20.14.75.6 - - [14/Feb/2026 17:52:29] code 400, message Bad request version ('À\x14À')
+20.14.75.6 - - [14/Feb/2026 17:52:29] "\x16\x03\x01\x00{\x01\x00\x00w\x03\x03Tþz.À\x09È \x94ÖIÃvTÕæH!ûâ\x0f1ÖU*êùõ:*ª{\x00\x00\x1aÀ/À+À\x11À\x07À\x13À\x09À\x14À" HTTPStatus.BAD_REQUEST -
+20.14.75.6 - - [14/Feb/2026 17:52:30] code 400, message Bad request syntax ('MGLNDD_115.68.224.229_8001')
+20.14.75.6 - - [14/Feb/2026 17:52:30] "MGLNDD_115.68.224.229_8001" HTTPStatus.BAD_REQUEST -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 17:54:53] "GET /admin_panel HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [14/Feb/2026 18:30:49] "GET /admin_panel HTTP/1.0" 200 -
+212.73.148.8 - - [14/Feb/2026 19:33:28] code 400, message Bad request version ('À\x14À')
+212.73.148.8 - - [14/Feb/2026 19:33:28] "\x16\x03\x01\x00î\x01\x00\x00ê\x03\x03\x10·ú\x88·ÀKU\x96(Ë¹åL_Òa\x00f3Fç@É\x8f1,?\x92v\x8c1 ÍEQd\x88\x1f2-\x9eÐ[ºG\x9dÓa_\x1d.\x9dÖó»Ò\x01Òâ\x12Ó§¿î\x00&Ì¨Ì©À/À0À+À,À\x13À\x09À\x14À" HTTPStatus.BAD_REQUEST -
+85.217.140.34 - - [14/Feb/2026 23:40:48] "'GET / HTTP/1.1" 405 -
+176.65.149.212 - - [15/Feb/2026 00:06:52] code 400, message Bad request syntax ('SSH-2.0-OpenSSH')
+176.65.149.212 - - [15/Feb/2026 00:06:52] "SSH-2.0-OpenSSH" HTTPStatus.BAD_REQUEST -
+91.230.168.34 - - [15/Feb/2026 00:52:35] code 400, message Bad request syntax ('\x16\x03\x03\x01§\x01\x00\x01£\x03\x03OM\x12')
+91.230.168.34 - - [15/Feb/2026 00:52:35] "\x16\x03\x03\x01§\x01\x00\x01£\x03\x03OM\x12" HTTPStatus.BAD_REQUEST -
+91.230.168.166 - - [15/Feb/2026 00:52:38] "GET / HTTP/1.1" 200 -
+195.184.76.231 - - [15/Feb/2026 00:55:10] "GET /favicon.ico HTTP/1.1" 404 -
+162.216.150.188 - - [15/Feb/2026 01:14:26] code 400, message Bad request version ('À\x13À')
+162.216.150.188 - - [15/Feb/2026 01:14:26] "\x16\x03\x01\x00è\x01\x00\x00ä\x03\x03ì\x16º³vÙ\x8cïå\x11àªé\x91åjëûô¯i¢¹ÌE¢\x00\x97s«í_ \x09iÊXºßP©\x9bÓë\x9c±ú-F!ÙõÐ\x00\x06\x82³¯\x17/U\x95\x06D\x82\x00\x1cÀ+À/À,À0Ì©Ì¨À\x09À\x13À" HTTPStatus.BAD_REQUEST -
+162.216.150.188 - - [15/Feb/2026 01:14:26] code 400, message Bad request version ('À(À$À\x14À')
+162.216.150.188 - - [15/Feb/2026 01:14:26] "\x16\x03\x01\x00Ê\x01\x00\x00Æ\x03\x03\x9ejF\x85\x8d­³ \x1d\x00+3f\x08@·\x8bå\x1dp¹\x14¨\x92ÙUóãª)\x83Õ\x00\x00hÌ\x14Ì\x13À/À+À0À,À\x11À\x07À'À#À\x13À\x09À(À$À\x14À" HTTPStatus.BAD_REQUEST -
+212.73.148.28 - - [15/Feb/2026 03:03:40] "GET / HTTP/1.1" 200 -
+15.235.216.124 - - [15/Feb/2026 03:03:41] "GET /favicon.ico HTTP/1.1" 404 -
+167.94.138.120 - - [15/Feb/2026 03:47:28] "GET / HTTP/1.1" 200 -
+167.94.138.120 - - [15/Feb/2026 03:47:39] code 400, message Bad request version ('n¬Ë\x15qgßä_ihÛ')
+167.94.138.120 - - [15/Feb/2026 03:47:39] "\x16\x03\x01\x00î\x01\x00\x00ê\x03\x039XEÝ,#dâ«UMlÉ*\x97iÀó\x99'e\\hÓb¨\x86\x16\x85ÐCy n¬Ë\x15qgßä_ihÛ" HTTPStatus.BAD_REQUEST -
+167.94.138.120 - - [15/Feb/2026 03:47:41] "GET / HTTP/1.1" 200 -
+167.94.138.120 - - [15/Feb/2026 03:47:42] code 505, message Invalid HTTP version (2.0)
+167.94.138.120 - - [15/Feb/2026 03:47:42] "PRI * HTTP/2.0" HTTPStatus.HTTP_VERSION_NOT_SUPPORTED -
+167.94.138.120 - - [15/Feb/2026 03:47:45] "GET /favicon.ico HTTP/1.1" 404 -
+167.94.138.120 - - [15/Feb/2026 03:48:09] code 400, message Bad request version ('¡')
+167.94.138.120 - - [15/Feb/2026 03:48:09] "\x16\x03\x01\x00î\x01\x00\x00ê\x03\x03ØÓË'k\x0e>>ØÈRÕ\x87hªi\x17Ê_â#øG\x0cí\x84¸\x0b\x00ÑL> \x10\x85¡" HTTPStatus.BAD_REQUEST -
+167.94.138.120 - - [15/Feb/2026 03:48:12] "GET /login HTTP/1.1" 404 -
+44.247.40.81 - - [15/Feb/2026 06:26:27] "GET / HTTP/1.1" 200 -
+37.60.241.154 - - [15/Feb/2026 10:01:54] code 400, message Bad request syntax ('SSH-2.0-OpenSSH')
+37.60.241.154 - - [15/Feb/2026 10:01:54] "SSH-2.0-OpenSSH" HTTPStatus.BAD_REQUEST -
+195.178.110.241 - - [15/Feb/2026 12:13:25] code 400, message Bad request version ('}')
+195.178.110.241 - - [15/Feb/2026 12:13:25] "ÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ñ\x03%\x00\x00\x00{ "Ret" : 100, "SessionID" : "0x0" }" HTTPStatus.BAD_REQUEST -
+2.57.121.22 - - [15/Feb/2026 12:37:19] code 400, message Bad HTTP/0.9 request type ('\x03\x00\x00/*à\x00\x00\x00\x00\x00Cookie:')
+2.57.121.22 - - [15/Feb/2026 12:37:19] "\x03\x00\x00/*à\x00\x00\x00\x00\x00Cookie: mstshash=Administr" HTTPStatus.BAD_REQUEST -
+ * Serving Flask app 'app'
+ * Debug mode: off
+Address already in use
+Port 8001 is in use by another program. Either identify and stop that program, or start the server with a different port.
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [15/Feb/2026 14:50:15] "GET /admin_panel HTTP/1.0" 200 -
+127.0.0.1 - - [15/Feb/2026 14:51:47] "GET /admin_panel HTTP/1.0" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.2.0.24:8001
+Press CTRL+C to quit
+127.0.0.1 - - [15/Feb/2026 14:58:10] "GET /admin_panel HTTP/1.0" 200 -
