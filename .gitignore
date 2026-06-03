@@ -4,3 +4,21 @@ __pycache__/
 db.sqlite3
 .env
 staticfiles/
+
+# runtime / logs
+*.log
+nohup.out
+
+# sqlite databases
+*.db
+
+# backup files
+*.backup_*
+*.bak
+
+# local backup html/python files
+templates/*.backup_*
+app.py.backup_*
+
+# OS / misc
+.DS_Store

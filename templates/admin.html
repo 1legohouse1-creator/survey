@@ -3,74 +3,259 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>QI 관제탑</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QI 관제탑 - 관리자 모드</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
             --primary: #1B4965;
+            --secondary: #274C77;
             --bg: #F0F4F8;
+            --accent: #5FA8D3;
+            --success: #2D6A4F;
+            --danger: #A4161A;
         }
 
         body {
             background-color: var(--bg);
             font-family: 'Pretendard', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
         }
 
         .header-panel {
-            background: linear-gradient(135deg, var(--primary) 0%, #274C77 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             color: #fff;
-            padding: 25px;
-            border-radius: 0 0 20px 20px;
+            padding: 30px 20px;
+            border-radius: 0 0 25px 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
             text-align: center;
         }
 
         .stat-card {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 15px;
             border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
         }
 
         .nav-tabs .nav-link {
-            color: #666;
-            font-weight: bold;
+            color: #6c757d;
+            font-weight: 700;
             border: none;
+            padding: 12px 15px;
+            border-radius: 12px 12px 0 0;
+            font-size: 0.9rem;
         }
 
         .nav-tabs .nav-link.active {
             color: var(--primary) !important;
-            border-bottom: 3px solid var(--primary);
-            background: none;
-        }
-
-        .chart-wrapper {
-            position: relative;
-            height: 300px;
-            width: 100%;
+            background-color: #fff;
+            border-bottom: 4px solid var(--primary);
         }
 
         .chart-box {
             background: white;
-            padding: 20px;
-            border-radius: 15px;
-            border: 1px solid #eee;
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid #edf2f7;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            min-height: 550px;
+            position: relative;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 320px;
+            width: 100%;
             margin-bottom: 20px;
         }
 
         .container-custom {
-            max-width: 1400px;
+            max-width: 1440px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 30px 15px;
         }
 
         .v-card {
             background: white;
-            border-radius: 15px;
+            border-radius: 20px;
             padding: 20px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
             cursor: pointer;
             border: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .v-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .badge-병동 {
+            background-color: #e3f2fd !important;
+            color: #0d47a1 !important;
+            border: 1px solid #bbdefb !important;
+        }
+
+        .badge-중환자실 {
+            background-color: #ffebee !important;
+            color: #c62828 !important;
+            border: 1px solid #ffcdd2 !important;
+        }
+
+        .badge-외래 {
+            background-color: #e8f5e9 !important;
+            color: #2e7d32 !important;
+            border: 1px solid #c8e6c9 !important;
+        }
+
+        .badge-검사실 {
+            background-color: #f3e5f5 !important;
+            color: #7b1fa2 !important;
+            border: 1px solid #e1bee7 !important;
+        }
+
+        .badge-기타 {
+            background-color: #fff3e0 !important;
+            color: #ef6c00 !important;
+            border: 1px solid #ffe0b2 !important;
+        }
+
+        .badge-응급실 {
+            background-color: #eceff1 !important;
+            color: #455a64 !important;
+            border: 1px solid #cfd8dc !important;
+        }
+
+        /* ✅ 비상 부서 배지와 행 강조 클래스 */
+        .badge-emergency-unit {
+            background-color: #ffca28 !important;
+            color: #000 !important;
+            font-weight: bold;
+            border: 1px solid #ffa000 !important;
+            box-shadow: 0 2px 4px rgba(255, 202, 40, 0.4);
+        }
+
+        .emergency-row {
+            background-color: #fff9db !important;
+        }
+
+        .unit-badge {
+            position: relative;
+            padding: 6px 30px 6px 12px !important;
+            display: inline-block;
+            margin: 3px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .btn-remove-unit {
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            background: rgba(0, 0, 0, 0.1);
+            color: #4a5568;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .sticky-bottom-custom {
+            position: sticky;
+            bottom: 0;
+            background: #fff;
+            z-index: 10;
+            border-top: 2px solid #edf2f7;
+            padding: 10px 0;
+        }
+
+        .nowrap-cell {
+            white-space: nowrap !important;
+        }
+
+        .wrap-cell {
+            white-space: normal !important;
+            min-width: 300px;
+        }
+
+        .table-optimized {
+            table-layout: auto !important;
+            width: 100%;
+            font-size: 0.95rem !important;
+        }
+
+        .table-optimized th,
+        .table-optimized td {
+            white-space: nowrap;
+            vertical-align: middle;
+            padding: 12px 15px !important;
+        }
+
+        .risk-summary-card {
+            cursor: pointer;
+            border-radius: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .risk-summary-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .risk-summary-card.active {
+            outline: 3px solid #1B4965;
+            box-shadow: 0 10px 20px rgba(27, 73, 101, 0.18);
+        }
+
+        .risk-summary-muted {
+            background-color: #f8f9fa;
+        }
+
+        #riskTable tbody tr.filtered-out {
+            display: none;
+        }
+
+        #riskTable tbody tr.table-danger,
+        #riskTable tbody tr.table-warning,
+        #riskTable tbody tr.table-primary,
+        #riskTable tbody tr.table-success,
+        #riskTable tbody tr.table-secondary {
+            --bs-table-bg: transparent !important;
+        }
+
+        .risk-row-danger {
+            background-color: #fdecef !important;
+        }
+
+        .risk-row-warning {
+            background-color: #fff8e1 !important;
+        }
+
+        .risk-row-primary {
+            background-color: #eef4ff !important;
+        }
+
+        .risk-row-success {
+            background-color: #edf9f0 !important;
+        }
+
+        .risk-row-secondary {
+            background-color: #f1f3f5 !important;
         }
     </style>
 </head>
@@ -78,166 +263,1041 @@
 <body>
     <div class="header-panel">
         <h1 class="h4 fw-bold mb-3">🏥 자원봉사자 실시간 관제 시스템</h1>
-        <div class="row g-2 justify-content-center" style="max-width: 800px; margin: 0 auto;">
-            <div class="col-6">
-                <div class="stat-card"><small>총 관찰</small>
-                    <div class="h5 fw-bold m-0">{{ total }}건</div>
+        <div class="row g-3 justify-content-center align-items-center" style="max-width: 1000px; margin: 0 auto;">
+            <div class="col-md-3">
+                <div class="stat-card"><small class="opacity-75">총 관찰 건수</small>
+                    <div class="h4 fw-bold m-0">{{ total }}건</div>
                 </div>
             </div>
-            <div class="col-6">
-                <div class="stat-card"><small>평균 확인율</small>
-                    <div class="h5 fw-bold m-0">{{ rate }}%</div>
+            <div class="col-md-3">
+                <div class="stat-card"><small class="opacity-75">평균 준수율</small>
+                    <div class="h4 fw-bold m-0">{{ rate }}%</div>
                 </div>
             </div>
+            <div class="col-md-4"><a href="/survey/download_excel"
+                    class="btn btn-success fw-bold w-100 py-3 shadow-sm border-0"
+                    style="border-radius: 15px; background-color: #2D6A4F;">📊 전체 엑셀 다운로드</a></div>
         </div>
     </div>
+
     <div class="container-custom">
-        <ul class="nav nav-tabs mb-4" id="myTab" role="tablist">
-            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#monitor">📡
+        <ul class="nav nav-tabs mb-4" id="adminTabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#monitor">📡 실시간
                     모니터링</button></li>
             <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#analysis">📊
                     상세분석</button></li>
-            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#settings">⚙️ 설정
-                    (봉사자/목표)</button></li>
+            <li class="nav-item"><button class="nav-link text-danger" data-bs-toggle="tab" data-bs-target="#risk_tab">🚨
+                    부서별
+                    위험도</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#analysis2">📉
+                    심층분석</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#timing_tab">⏱️ 시점별
+                    분석</button></li>
+            <li class="nav-item"><button class="nav-link text-primary" data-bs-toggle="tab" data-bs-target="#doc_tab">🩺
+                    의사직 분석</button></li>
+            <li class="nav-item"><button class="nav-link text-success" data-bs-toggle="tab"
+                    data-bs-target="#nurse_tab">💉 간호직 분석</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#review">📝 데이터
+                    검토</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#settings">⚙️ 설정</button>
+            </li>
         </ul>
+
         <div class="tab-content">
             <div class="tab-pane fade show active" id="monitor">
-                <div class="row g-3">
-                    {% for v in v_stats %}
-                    <div class="col-lg-3 col-md-4 col-6">
-                        <div class="v-card" onclick="showDetail('{{ v.name }}')">
-                            <div class="d-flex justify-content-between">
-                                <span class="fw-bold">{{ v.name }}</span>
-                                <span class="badge bg-primary rounded-pill">{{ v.total }}건</span>
+                <div class="mb-5">
+                    <h5 class="fw-bold mb-4">👤 자원봉사자별 활동 현황</h5>
+                    <div class="row g-4">{% for v in v_stats %}{% set v_rate = (v.total / v.total_target * 100)|round(1)
+                        if v.total_target > 0 else 0 %}
+                        <div class="col-xl-3 col-lg-4 col-sm-6">
+                            <div class="v-card"
+                                onclick="showDetail('{{ v.name }}', '{{ v.assigned_list | join(',') }}', '{{ v.total }}', '{{ v.total_target }}', '{{ v.success_total }}', '{{ v_rate }}')">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <div>
+                                        <h6 class="fw-bold m-0">{{ v.name }}</h6><small class="text-primary fw-bold">{{
+                                            v_rate }}%</small>
+                                    </div><span class="badge bg-dark rounded-pill">{{ v.total }}건</span>
+                                </div>
+                                <div class="bg-light p-2 rounded-3 small mb-2">
+                                    <div class="d-flex justify-content-between text-muted mb-1"><span>시행 / 할당량:</span><b
+                                            class="text-dark">{{ v.total }} / {{ v.total_target }}건</b></div>
+                                    <div class="d-flex justify-content-between"><span>성공:</span><b
+                                            class="text-success">{{ v.success_total }}건</b></div>
+                                </div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar bg-success"
+                                        style="width: {{ v_rate if v_rate <= 100 else 100 }}%"></div>
+                                </div>
                             </div>
-                            <button class="btn btn-sm btn-outline-primary w-100 mt-3">상세</button>
-                        </div>
+                        </div>{% endfor %}
                     </div>
-                    {% endfor %}
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-4">🏥 부서별 실시간 달성 현황</h5>
+                    <div class="row g-4">{% for u in units %}{% set u_rate = (u.current_count / u.target_count *
+                        100)|round(1) if u.target_count > 0 else 0 %}
+                        <div class="col-xl-3 col-lg-4 col-sm-6">
+                            <div
+                                class="v-card border-start border-4 border-{{ 'success' if u_rate >= 100 else 'warning' }}">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <div><small class="text-muted d-block">{{ u.building }} · {{ u.parent_dept
+                                            }}</small>
+                                        <h6 class="fw-bold m-0">{{ u.unit_name }}</h6>
+                                    </div><span class="badge bg-secondary">{{ u_rate }}%</span>
+                                </div>
+                                <div class="bg-light p-2 rounded-3 small mb-3 mt-2">
+                                    <div class="d-flex justify-content-between text-muted mb-1"><span>관찰 / 목표:</span><b
+                                            class="text-dark">{{ u.current_count }} / {{ u.target_count }}건</b></div>
+                                    <div class="d-flex justify-content-between"><span>성공:</span><b
+                                            class="text-primary">{{ u.success_count }}건</b></div>
+                                </div>
+                                <div class="progress" style="height: 5px;">
+                                    <div class="progress-bar bg-info"
+                                        style="width: {{ u_rate if u_rate <= 100 else 100 }}%"></div>
+                                </div>
+                            </div>
+                        </div>{% endfor %}
+                    </div>
                 </div>
             </div>
+
+
+            <div class="tab-pane fade" id="risk_tab">
+                <div class="chart-box" style="min-height: auto;">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                        <div>
+                            <h5 class="fw-bold m-0">🚨 부서별 위험도 관리</h5>
+                            <div class="text-muted small mt-1">준수율 구간과 최소 관찰 건수를 직접 조정해서 위험 부서를 빠르게 확인합니다.</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold small">구간1 상한</label>
+                            <input type="number" id="riskCut1" class="form-control" value="50" min="0" max="100">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold small">구간2 상한</label>
+                            <input type="number" id="riskCut2" class="form-control" value="70" min="0" max="100">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold small">구간3 상한</label>
+                            <input type="number" id="riskCut3" class="form-control" value="90" min="0" max="100">
+                        </div>
+                        <div class="col-md-2">
+
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <button type="button" class="btn btn-danger w-100 fw-bold"
+                                onclick="applyRiskFilter()">적용하기</button>
+                        </div>
+                    </div>
+
+
+
+                    <div class="row g-3 mb-3 text-center" id="riskSummaryCards">
+                        <div class="col-md-2">
+                            <div class="card shadow-sm border-0 h-100 risk-summary-card" data-filter="band1">
+                                <div class="card-body">
+                                    <div class="small text-muted" id="riskLabel1">0~50%</div>
+                                    <div class="h4 fw-bold text-danger m-0" id="riskCount1">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="card shadow-sm border-0 h-100 risk-summary-card" data-filter="band2">
+                                <div class="card-body">
+                                    <div class="small text-muted" id="riskLabel2">50~70%</div>
+                                    <div class="h4 fw-bold text-warning m-0" id="riskCount2">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="card shadow-sm border-0 h-100 risk-summary-card" data-filter="band3">
+                                <div class="card-body">
+                                    <div class="small text-muted" id="riskLabel3">70~90%</div>
+                                    <div class="h4 fw-bold text-primary m-0" id="riskCount3">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="card shadow-sm border-0 h-100 risk-summary-card" data-filter="band4">
+                                <div class="card-body">
+                                    <div class="small text-muted" id="riskLabel4">90~100%</div>
+                                    <div class="h4 fw-bold text-success m-0" id="riskCount4">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card shadow-sm border-0 h-100 risk-summary-card risk-summary-muted"
+                                data-filter="unobserved">
+                                <div class="card-body">
+                                    <div class="small text-muted">미관찰 부서 (n=0)</div>
+                                    <div class="h4 fw-bold text-dark m-0" id="riskUnobserved">0</div>
+                                    <div class="small text-muted mt-1">아직 관찰 데이터 없음</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mb-4">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" id="riskResetBtn"
+                            onclick="resetRiskFilter()">
+                            전체보기
+                        </button>
+                    </div>
+
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle table-optimized" id="riskTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>동</th>
+                                    <th>대분류</th>
+                                    <th>부서명</th>
+                                    <th class="text-center">관찰건수(n)</th>
+                                    <th class="text-center">목표건수</th>
+                                    <th class="text-center">목표 달성률</th>
+                                    <th class="text-center">성공건수</th>
+                                    <th class="text-center">준수율</th>
+                                    <th class="text-center">준수율 구간</th>
+                                    <th class="text-center">관찰 상태</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for u in risk_units %}
+
+                                <tr data-compliance="{{ u.compliance_pct }}" data-current="{{ u.current_count }}"
+                                    data-target="{{ u.target_count }}" data-band="" data-observed="">
+                                    <td>{{ u.building }}</td>
+                                    <td><span class="badge badge-{{ u.parent_dept }}">{{ u.parent_dept }}</span></td>
+                                    <td class="fw-bold">
+                                        {{ u.unit_name }}
+                                        {% if u.is_emergency == 1 %}
+                                        <span class="badge bg-danger ms-1" style="font-size:0.6rem">비상</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-center fw-bold">{{ u.current_count }}</td>
+                                    <td class="text-center">{{ u.target_count }}</td>
+                                    <td class="text-center">
+                                        <span class="fw-bold text-primary">{{ u.target_pct }}%</span>
+                                    </td>
+                                    <td class="text-center text-success fw-bold">{{ u.success_count }}</td>
+                                    <td class="text-center">
+                                        <span class="fw-bold">{{ u.compliance_pct }}%</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-secondary risk-band-label">계산 전</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-light text-dark border risk-observed-label">계산 전</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+
             <div class="tab-pane fade" id="analysis">
-                <div class="row g-4">
-                    <div class="col-md-4">
+                <div class="row g-4">{% for comp_data in [('대분류별 준수율', 'c_dept', dept_comp), ('직군별 준수율', 'c_job',
+                    job_comp), ('시점별 준수율', 'c_time', time_comp)] %}
+                    <div class="col-lg-4">
                         <div class="chart-box">
-                            <h6>부서 준수율</h6>
-                            <div class="chart-wrapper"><canvas id="c_dept"></canvas></div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="chart-box">
-                            <h6>직군 준수율</h6>
-                            <div class="chart-wrapper"><canvas id="c_job"></canvas></div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="chart-box">
-                            <h6>시점 준수율</h6>
-                            <div class="chart-wrapper"><canvas id="c_time"></canvas></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="tab-pane fade" id="settings">
-                <div class="row g-4">
-                    <div class="col-md-5">
-                        <div class="bg-white p-4 rounded shadow-sm border">
-                            <form action="/add_v" method="POST">
-                                <label class="small fw-bold">봉사자 이름</label><input type="text" name="name"
-                                    class="form-control mb-3" required>
-                                <label class="small fw-bold">대분류</label><select id="sel_root" class="form-select mb-3"
-                                    onchange="changeRoot()"></select>
-                                <label class="small fw-bold">동 선택</label><select id="sel_bd" class="form-select mb-3"
-                                    onchange="changeBd()"></select>
-                                <label class="small fw-bold">상세 유닛 (다중선택: Ctrl+클릭)</label><select name="unit"
-                                    id="sel_unit" class="form-select mb-3" multiple style="height:150px"
-                                    required></select>
-                                <button type="submit" class="btn btn-primary w-100">등록</button>
-                            </form>
-                        </div>
-                    </div>
-                    <div class="col-md-7">
-                        <div class="bg-white p-4 rounded shadow-sm border" style="max-height:600px; overflow-y:auto">
-                            <table class="table table-sm">
-                                <thead>
+                            <h6>{{ comp_data[0] }}</h6>
+                            <div class="chart-container"><canvas id="{{ comp_data[1] }}"></canvas></div>
+                            <table class="table table-sm small mt-3">
+                                <thead class="table-light">
                                     <tr>
-                                        <th>동</th>
-                                        <th>부서</th>
-                                        <th>목표</th>
-                                        <th>V</th>
+                                        <th>분류</th>
+                                        <th class="text-center">성공 / 총 관찰</th>
+                                        <th class="text-center">준수율</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    {% for u in units %}
+                                <tbody>{% for item in comp_data[2] %}<tr>
+                                        <td>{{ item.label }}</td>
+                                        <td class="text-center"><span class="text-success fw-bold">{{ item.ok }}</span>
+                                            / {{ item.total }}건</td>
+                                        <td class="text-center fw-bold text-primary">{{ item.rate }}%</td>
+                                    </tr>{% endfor %}</tbody>
+                            </table>
+                        </div>
+                    </div>{% endfor %}
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="analysis2">
+                {% for dept, group_data in nested_stats.items() %}
+                <div class="chart-box mb-4" style="min-height: auto;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="m-0 fw-bold">{{ dept }} 상세 데이터 현황</h5>
+                        <div class="d-flex gap-2"><span class="badge bg-dark px-3">총 {{ group_data.total_n
+                                }}건</span><span class="badge bg-primary px-3">성공 {{ group_data.total_ok }}건 ({{
+                                (group_data.total_ok / group_data.total_n * 100)|round(1) if group_data.total_n > 0 else
+                                0 }}%)</span></div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle border">
+                            <thead class="table-light">
+                                <tr class="small fw-bold text-muted">
+                                    <th style="padding-left: 20px;">부서명 (마우스 오버: 봉사자)</th>
+                                    <th>직종별 성적</th>
+                                    <th style="width:350px">⚠️ 인당 편중 경고</th>
+                                </tr>
+                            </thead>
+                            <tbody>{% for u_name, data in group_data.units.items() %}<tr>
+                                    <td class="fw-bold ps-4 border-end"
+                                        title="참여 봉사자: {{ data.volunteers|join(', ') }}">{{ u_name }}</td>
+                                    <td>{% for job, stat in data.jobs.items() %}<div
+                                            class="d-inline-block p-2 me-2 mb-1 bg-light rounded-3"
+                                            style="font-size: 0.82rem;"><span class="text-muted">{{ job }}:</span><span
+                                                class="text-primary fw-bold mx-1">{{ (stat.ok / stat.total *
+                                                100)|round(1) }}%</span><small class="text-success fw-bold">{{ stat.ok
+                                                }}건</small><small class="text-muted">/{{ stat.total }}건</small></div>{%
+                                        endfor %}</td>
+                                    <td class="bg-light-subtle">{% for p in data.over_observed %}<span
+                                            class="badge bg-danger rounded-pill px-2 py-1 mb-1 me-1 shadow-sm"
+                                            style="font-size: 0.7rem;">{{ p.job }} {{ p.name }} ({{ p.count
+                                            }}건)</span>{% endfor %}</td>
+                                </tr>{% endfor %}</tbody>
+                        </table>
+                    </div>
+                </div>{% endfor %}
+            </div>
+
+            <div class="tab-pane fade" id="timing_tab">
+                <div class="row g-4">{% for timing, t_data in timing_stats.items() %}<div class="col-lg-6">
+                        <div class="chart-box" style="min-height: auto;">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="fw-bold m-0">{{ timing }}</h6><span class="badge bg-secondary">성공 {{
+                                    t_data.total_ok }} / 총 {{ t_data.total_n }}건</span>
+                            </div>
+                            <table class="table table-sm border small">
+                                <thead class="table-light">
                                     <tr>
-                                        <td>{{ u.building }}</td>
-                                        <td>{{ u.unit_name }}</td>
-                                        <form action="/update_quota" method="POST"><input type="hidden" name="unit_name"
-                                                value="{{ u.unit_name }}">
-                                            <td><input type="number" name="target_count"
-                                                    class="form-control form-control-sm" value="{{ u.target_count }}">
-                                            </td>
-                                            <td><button type="submit" class="btn btn-sm btn-dark">V</button></td>
-                                        </form>
+                                        <th>세부직종</th>
+                                        <th class="text-center">성공 / 관찰</th>
+                                        <th class="text-center">준수율</th>
                                     </tr>
-                                    {% endfor %}
-                                </tbody>
+                                </thead>
+                                <tbody>{% for job, stat in t_data.jobs.items() %}<tr>
+                                        <td class="fw-bold">{{ job }}</td>
+                                        <td class="text-center"><span class="text-success">{{ stat.ok }}</span> / {{
+                                            stat.total }}건</td>
+                                        <td class="text-center fw-bold text-primary">{{ (stat.ok / stat.total *
+                                            100)|round(1) }}%</td>
+                                    </tr>{% endfor %}</tbody>
+                            </table>
+                        </div>
+                    </div>{% endfor %}</div>
+            </div>
+
+            <div class="tab-pane fade" id="doc_tab">
+                <div class="alert alert-primary d-flex justify-content-between p-4 rounded-4 shadow-sm border-0 mb-4">
+                    <h5 class="fw-bold m-0">🩺 의사직군 전체 현황</h5>
+                    <div class="h5 fw-bold m-0">성공 {{ doc_stats.total_ok }} / 관찰 {{ doc_stats.total_n }}건 ({{
+                        (doc_stats.total_ok / doc_stats.total_n * 100)|round(1) if doc_stats.total_n > 0 else 0 }}%)
+                    </div>
+                </div>
+                <div class="chart-box mb-4" style="min-height: auto;">
+                    <h6 class="fw-bold mb-3">1. 대분류별 분석</h6>
+                    <table class="table table-sm border small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>대분류</th>
+                                <th>전체 실적</th>
+                                <th>세부직종별 (성공/관찰/준수율)</th>
+                            </tr>
+                        </thead>
+                        <tbody>{% for cat, stat in doc_stats.dept.items() %}<tr>
+                                <td class="fw-bold" style="width: 15%">{{ cat }}</td>
+                                <td style="width: 20%">{{ stat.ok }} / {{ stat.total }}건 ({{
+                                    (stat.ok/stat.total*100)|round(1) }}%)</td>
+                                <td>{% for job, js in stat.jobs.items() %}<div
+                                        class="d-inline-block bg-light p-1 rounded me-2 small">{{ job }}: {{ js.ok }}/{{
+                                        js.total }}건 ({{ (js.ok/js.total*100)|round(1) }}%)</div>{% endfor %}</td>
+                            </tr>{% endfor %}</tbody>
+                    </table>
+                </div>
+                <div class="chart-box mb-4" style="min-height: auto;">
+                    <h6 class="fw-bold mb-3">2. 부서별 분석</h6>
+                    <div class="table-responsive" style="max-height: 400px;">
+                        <table class="table table-sm border small">
+                            <thead class="table-light sticky-top">
+                                <tr>
+                                    <th>부서명</th>
+                                    <th>전체 실적</th>
+                                    <th>세부직종별</th>
+                                </tr>
+                            </thead>
+                            <tbody>{% for cat, stat in doc_stats.unit.items() %}<tr>
+                                    <td class="fw-bold" style="width: 25%">{{ cat }}</td>
+                                    <td style="width: 20%">{{ stat.ok }}/{{ stat.total }}건 ({{
+                                        (stat.ok/stat.total*100)|round(1) }}%)</td>
+                                    <td>{% for job, js in stat.jobs.items() %}<div
+                                            class="d-inline-block bg-light p-1 rounded me-2 small">{{ job }}: {{ js.ok
+                                            }}/{{ js.total }}건 ({{ (js.ok/js.total*100)|round(1) }}%)</div>{% endfor %}
+                                    </td>
+                                </tr>{% endfor %}</tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="chart-box" style="min-height: auto;">
+                    <h6 class="fw-bold mb-3">3. 시점별 분석</h6>
+                    <table class="table table-sm border small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>확인 시점</th>
+                                <th>전체 실적</th>
+                                <th>세부직종별</th>
+                            </tr>
+                        </thead>
+                        <tbody>{% for cat, stat in doc_stats.timing.items() %}<tr>
+                                <td class="fw-bold" style="width: 25%">{{ cat }}</td>
+                                <td style="width: 20%">{{ stat.ok }}/{{ stat.total }}건 ({{
+                                    (stat.ok/stat.total*100)|round(1) }}%)</td>
+                                <td>{% for job, js in stat.jobs.items() %}<div
+                                        class="d-inline-block bg-light p-1 rounded me-2 small">{{ job }}: {{ js.ok }}/{{
+                                        js.total }}건 ({{ (js.ok/js.total*100)|round(1) }}%)</div>{% endfor %}</td>
+                            </tr>{% endfor %}</tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="nurse_tab">
+                <div class="alert alert-success d-flex justify-content-between p-4 rounded-4 shadow-sm border-0 mb-4">
+                    <h5 class="fw-bold m-0">💉 간호직군 전체 현황</h5>
+                    <div class="h5 fw-bold m-0">성공 {{ nurse_stats.total_ok }} / 관찰 {{ nurse_stats.total_n }}건 ({{
+                        (nurse_stats.total_ok / nurse_stats.total_n * 100)|round(1) if nurse_stats.total_n > 0 else 0
+                        }}%)</div>
+                </div>
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-6">
+                        <div class="chart-box" style="min-height: auto; height: 100%;">
+                            <h6 class="fw-bold mb-3">1. 대분류별 분석</h6>
+                            <table class="table table-sm border small">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>대분류</th>
+                                        <th class="text-center">성공/관찰</th>
+                                        <th class="text-center">준수율</th>
+                                    </tr>
+                                </thead>
+                                <tbody>{% for cat, stat in nurse_stats.dept.items() %}<tr>
+                                        <td class="fw-bold">{{ cat }}</td>
+                                        <td class="text-center">{{ stat.ok }}/{{ stat.total }}건</td>
+                                        <td class="text-center fw-bold text-primary">{{ (stat.ok / stat.total *
+                                            100)|round(1) }}%</td>
+                                    </tr>{% endfor %}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="chart-box" style="min-height: auto; height: 100%;">
+                            <h6 class="fw-bold mb-3">2. 시점별 분석</h6>
+                            <table class="table table-sm border small">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>확인 시점</th>
+                                        <th class="text-center">성공/관찰</th>
+                                        <th class="text-center">준수율</th>
+                                    </tr>
+                                </thead>
+                                <tbody>{% for cat, stat in nurse_stats.timing.items() %}<tr>
+                                        <td class="fw-bold">{{ cat }}</td>
+                                        <td class="text-center">{{ stat.ok }}/{{ stat.total }}건</td>
+                                        <td class="text-center fw-bold text-primary">{{ (stat.ok / stat.total *
+                                            100)|round(1) }}%</td>
+                                    </tr>{% endfor %}</tbody>
                             </table>
                         </div>
                     </div>
                 </div>
+                <div class="chart-box" style="min-height: auto;">
+                    <h6 class="fw-bold mb-3">3. 부서별 분석</h6>
+                    <div class="table-responsive" style="max-height: 400px;">
+                        <table class="table table-sm border small">
+                            <thead class="table-light sticky-top">
+                                <tr>
+                                    <th>부서명</th>
+                                    <th class="text-center">성공/관찰</th>
+                                    <th class="text-center">준수율</th>
+                                </tr>
+                            </thead>
+                            <tbody>{% for cat, stat in nurse_stats.unit.items() %}<tr>
+                                    <td class="fw-bold">{{ cat }}</td>
+                                    <td class="text-center">{{ stat.ok }}/{{ stat.total }}건</td>
+                                    <td class="text-center fw-bold text-primary">{{ (stat.ok / stat.total *
+                                        100)|round(1) }}%</td>
+                                </tr>{% endfor %}</tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="review">
+                <div class="chart-box" style="min-height: auto;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h6 class="fw-bold m-0 mb-1">📝 관찰 로그 (최신순)</h6><span class="text-muted small">총 {{
+                                table_total }}건</span>
+                        </div>
+                        <form action="/survey/admin_panel#review" method="GET" class="d-flex gap-2 w-50">
+                            <input type="text" name="search" class="form-control"
+                                placeholder="봉사자, 부서, 대상자, 직종, 시점 등 통합 검색" value="{{ search_keyword }}">
+                            <button type="submit" class="btn btn-dark px-3">검색</button>
+                            {% if search_keyword %}<a href="/survey/admin_panel#review"
+                                class="btn btn-outline-secondary px-3">초기화</a>{% endif %}
+                        </form>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover small align-middle">
+                            <thead class="table-light">
+                                <tr class="table-light">
+                                    <th>일시</th>
+                                    <th>봉사자</th>
+                                    <th>위치/부서</th>
+                                    <th>대상자</th>
+                                    <th>직종/세부직종</th>
+                                    <th>확인시점</th>
+                                    <th>준수여부</th>
+                                    <th class="text-center">액션</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for s in all_surveys %}
+                                <tr>
+                                    <td>{{ s.created_at.split('.')[0] }}</td>
+                                    <td>{{ s.v_name }}</td>
+                                    <td><small class="text-muted">{{ s.building }}</small><br><b>{{ s.unit }}</b></td>
+                                    <td>{{ s.emp_name }}</td>
+                                    <td>
+                                        <div class="badge bg-light text-dark border mb-1" style="font-size: 0.75rem;">{{
+                                            s.job_cat }}</div>
+                                        <div class="text-muted" style="font-size: 0.7rem;">{{ s.job_sub }}</div>
+                                    </td>
+                                    <td><span class="text-danger fw-bold" style="font-size: 0.85rem;">{{ s.timing_cat
+                                            }}</span></td>
+                                    <td>{% if s.is_compliant %}<span class="badge bg-success shadow-sm"
+                                            style="font-size: 0.75rem;">✅ 준수</span>{% else %}<span
+                                            class="badge bg-danger shadow-sm" style="font-size: 0.75rem;">❌ 미준수</span>{%
+                                        endif %}<div class="text-muted mt-1" style="font-size: 0.68rem;">(성함:{{
+                                            s.is_name_ok }} / 번호:{{ s.is_id_ok }})</div>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group shadow-sm"><button class="btn btn-sm btn-outline-primary"
+                                                data-id="{{ s.id }}" data-vname="{{ s.v_name }}"
+                                                data-empname="{{ s.emp_name }}" data-jobcat="{{ s.job_cat }}"
+                                                data-jobsub="{{ s.job_sub }}" data-timing="{{ s.timing_cat }}"
+                                                data-procedure="{{ s.procedure_name }}" data-nameok="{{ s.is_name_ok }}"
+                                                data-idok="{{ s.is_id_ok }}" data-obs="{{ s.obs_method }}"
+                                                data-note="{{ s.note }}" data-feedback="{{ s.feedback }}"
+                                                data-bldg="{{ s.building }}" data-unit="{{ s.unit }}"
+                                                onclick="openEditModal(this)">수정</button><button
+                                                class="btn btn-sm btn-outline-danger"
+                                                onclick="deleteRecord({{ s.id }}, {{ current_page }}, '{{ search_keyword }}')">삭제</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% if total_pages > 1 %}<nav class="mt-4">
+                        <ul class="pagination pagination-sm justify-content-center">
+                            <li class="page-item {{ 'disabled' if current_page <= 1 }}"><a class="page-link shadow-none"
+                                    href="{{ url_for('admin_panel', page=current_page-1, search=search_keyword) }}#review">이전</a>
+                            </li>{% for p in range(1, total_pages + 1) %}<li
+                                class="page-item {{ 'active' if p == current_page }}"><a class="page-link shadow-none"
+                                    href="{{ url_for('admin_panel', page=p, search=search_keyword) }}#review">{{ p
+                                    }}</a></li>{% endfor %}<li
+                                class="page-item {{ 'disabled' if current_page >= total_pages }}"><a
+                                    class="page-link shadow-none"
+                                    href="{{ url_for('admin_panel', page=current_page+1, search=search_keyword) }}#review">다음</a>
+                            </li>
+                        </ul>
+                    </nav>{% endif %}
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="settings">
+                <div class="row g-4 font-compact">
+                    <div class="col-lg-4">
+                        <div class="chart-box" style="min-height: auto;">
+                            <h6 class="fw-bold text-primary mb-3">👤 봉사자에게 부서 배정</h6>
+                            <form action="/survey/add_v" method="POST">
+                                <input type="text" name="name" class="form-control mb-2" placeholder="봉사자 성함" required>
+                                <select id="sel_root" class="form-select mb-2" onchange="changeRoot()"></select>
+                                <select id="sel_bd" class="form-select mb-2" onchange="changeBd()"></select>
+                                <select name="unit" id="sel_unit" class="form-select mb-3" multiple
+                                    style="height: 150px;" required></select>
+                                <button type="submit" class="btn btn-primary w-100 py-2">배정 완료</button>
+                            </form>
+                        </div>
+                        <div class="chart-box mt-4" style="min-height: auto;">
+                            <h6 class="fw-bold text-danger mb-3">🚨 비상 부서 생성</h6>
+                            <form action="/survey/manage_master_unit" method="POST">
+                                <input type="text" name="building" class="form-control mb-2" placeholder="동 명칭"
+                                    required>
+                                <select name="category" class="form-select mb-2">
+                                    <option value="병동">병동</option>
+                                    <option value="중환자실">중환자실</option>
+                                    <option value="외래">외래</option>
+                                    <option value="검사실">검사실</option>
+                                    <option value="응급실">응급실</option>
+                                    <option value="기타">기타</option>
+                                </select>
+                                <input type="text" name="unit_name" class="form-control mb-2" placeholder="부서명"
+                                    required>
+                                <input type="number" name="target_count" class="form-control mb-3" value="10" required>
+                                <button type="submit" class="btn btn-danger w-100 py-2">등록</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="chart-box" style="min-height: auto;">
+                            <h6 class="fw-bold mb-3">📋 배정 현황</h6>
+                            <div class="table-responsive" style="max-height: 250px;">
+                                <table class="table table-hover small">
+                                    <thead>
+                                        <tr class="table-light">
+                                            <th>봉사자</th>
+                                            <th class="wrap-cell">배정 유닛</th>
+                                            <th class="text-center">할당</th>
+                                            <th class="text-center">관리</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for v in v_stats %}
+                                        <tr>
+                                            <td class="fw-bold ps-3 nowrap-cell">{{ v.name }}</td>
+                                            <td class="wrap-cell">
+                                                <div class="unit-badge-container" data-vname="{{ v.name }}"
+                                                    data-units="{{ v.assigned_list | join(',') }}"></div>
+                                            </td>
+                                            <td class="text-center nowrap-cell"><span
+                                                    class="badge bg-primary px-3 py-2">{{ v.total_target }}건</span></td>
+                                            <td class="text-center nowrap-cell"><a href="/survey/del_v/{{ v.id }}"
+                                                    class="btn btn-sm text-danger"
+                                                    onclick="return confirm('전체 삭제?')">삭제</a></td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="chart-box mt-4" style="min-height: auto;">
+                            <div class="d-flex justify-content-between mb-3">
+                                <h6 class="fw-bold m-0">부서 마스터 (비상 부서 노랑 강조)</h6>
+                                <button type="submit" form="all_quota_form" class="btn btn-dark btn-sm">💾 일괄
+                                    저장</button>
+                            </div>
+                            <div class="table-responsive" style="max-height: 400px;">
+                                <form id="all_quota_form" action="/survey/update_all_quotas" method="POST">
+                                    <table class="table table-sm table-hover table-optimized">
+                                        <thead>
+                                            <tr class="table-light">
+                                                <th>동</th>
+                                                <th>대분류</th>
+                                                <th>부서명</th>
+                                                <th>목표수</th>
+                                                <th>삭제</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for u in units %}
+                                            <tr class="{{ 'emergency-row' if u.is_emergency == 1 else '' }}">
+                                                <td><small>{{ u.building }}</small><input type="hidden"
+                                                        name="buildings[]" value="{{ u.building }}"></td>
+                                                <td><span class="badge badge-{{ u.parent_dept }}">{{ u.parent_dept
+                                                        }}</span></td>
+                                                <td class="fw-bold text-secondary">{{ u.unit_name }}{% if u.is_emergency
+                                                    == 1 %}<span class="badge bg-danger ms-1"
+                                                        style="font-size:0.6rem">비상</span>{% endif %}<input
+                                                        type="hidden" name="unit_names[]" value="{{ u.unit_name }}">
+                                                </td>
+                                                <td><input type="number" name="target_counts[]"
+                                                        class="form-control form-control-sm text-center fw-bold"
+                                                        value="{{ u.target_count }}"></td>
+                                                <td class="text-center"><a
+                                                        href="/survey/delete_master_unit?unit={{ u.unit_name }}&bldg={{ u.building }}"
+                                                        class="text-danger" onclick="return confirm('삭제?')"><i
+                                                            class="bi bi-x-circle"></i></a></td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
+
     <div class="modal fade" id="detailModal" tabindex="-1">
         <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title fw-bold" id="mTitle"></h5><button type="button" class="btn-close"
-                        data-bs-dismiss="modal"></button>
+            <div class="modal-content" style="border-radius: 20px;">
+                <div class="modal-header bg-primary text-white border-0 py-4">
+                    <h5 class="modal-title fw-bold" id="mTitle"></h5><button type="button"
+                        class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body" id="mBody"></div>
+                <div class="modal-body p-0" id="mBody"></div>
+                <div class="modal-footer border-0 p-3"><button type="button" class="btn btn-light w-100 py-3"
+                        data-bs-dismiss="modal">닫기</button></div>
             </div>
         </div>
     </div>
+
+    <div class="modal fade" id="editModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <form action="/survey/edit_record" method="POST" class="modal-content border-0 shadow-lg"
+                style="border-radius: 20px;">
+                <div class="modal-header bg-dark text-white border-0 py-3">
+                    <h5 class="modal-title fw-bold">📝 데이터 상세 수정</h5><button type="button"
+                        class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <input type="hidden" name="id" id="edit_id"><input type="hidden" name="page"
+                        value="{{ current_page }}"><input type="hidden" name="search" value="{{ search_keyword }}">
+
+                    <div class="p-3 bg-light rounded-3 mb-4 border border-primary border-opacity-25">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-geo-alt-fill me-2"></i>위치 및 부서 수정 (드롭다운)
+                        </h6>
+                        <div class="row g-3">
+                            <div class="col-md-4"><label class="form-label small fw-bold">대분류</label><select
+                                    id="edit_root" class="form-select border-2 shadow-none"
+                                    onchange="updateEditBd()"></select></div>
+                            <div class="col-md-4"><label class="form-label small fw-bold">동</label><select id="edit_bd"
+                                    class="form-select border-2 shadow-none" onchange="updateEditUnit()"></select></div>
+                            <div class="col-md-4"><label class="form-label small fw-bold">부서명(유닛)</label><select
+                                    name="unit" id="edit_unit_select" class="form-select border-2 shadow-none"
+                                    required></select></div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6"><label class="form-label small fw-bold">봉사자 성함</label><select
+                                name="v_name" id="edit_v_name" class="form-select border-2 shadow-none" required>
+                                <option value="">선택</option>{% for v in v_stats %}<option value="{{ v.name }}">{{ v.name
+                                    }}</option>{% endfor %}
+                            </select></div>
+                        <div class="col-md-6"><label class="form-label small fw-bold">대상 직원명</label><input type="text"
+                                name="emp_name" id="edit_name" class="form-control border-2 shadow-none" required></div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6"><label class="form-label small fw-bold">직군 수정</label><select
+                                name="job_cat" id="edit_job" class="form-select border-2 shadow-none">
+                                <option value="의사직">의사직</option>
+                                <option value="간호직">간호직</option>
+                                <option value="보건직">보건직</option>
+                                <option value="조무직">조무직</option>
+                                <option value="환자이송직">환자이송직</option>
+                                <option value="약무직">약무직</option>
+                                <option value="원무직">원무직</option>
+                            </select></div>
+                        <div class="col-md-6"><label class="form-label small fw-bold">세부직종</label><select name="job_sub"
+                                id="edit_job_sub" class="form-select border-2 shadow-none" required></select></div>
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6"><label class="form-label small fw-bold">확인 시점 수정</label><select
+                                name="timing_cat" id="edit_timing" class="form-select border-2 shadow-none">
+                                <option value="의약품 투여 전">의약품 투여 전</option>
+                                <option value="혈액제제 투여 전">혈액제제 투여 전</option>
+                                <option value="검사시행 전">검사시행 전</option>
+                                <option value="진료 전">진료 전</option>
+                                <option value="처치 및 시술 전">처치 및 시술 전</option>
+                                <option value="기타">기타</option>
+                            </select></div>
+                        <div class="col-md-6"><label class="form-label small fw-bold">검사/시술명 (선택)</label><input
+                                type="text" name="procedure_name" id="edit_procedure"
+                                class="form-control border-2 shadow-none"></div>
+                    </div>
+                    <div class="p-3 bg-light rounded-3 mb-4 border">
+                        <div class="row g-3">
+                            <div class="col-md-4"><label class="form-label small fw-bold text-danger">이름 개방형
+                                    확인</label><select name="is_name_ok" id="edit_name_ok"
+                                    class="form-select border-2 shadow-none">
+                                    <option value="시행">시행</option>
+                                    <option value="미시행">미시행</option>
+                                    <option value="무의식">무의식환자</option>
+                                </select></div>
+                            <div class="col-md-4"><label class="form-label small fw-bold text-danger">등록번호
+                                    확인</label><select name="is_id_ok" id="edit_id_ok"
+                                    class="form-select border-2 shadow-none">
+                                    <option value="시행">시행</option>
+                                    <option value="미시행">미시행</option>
+                                    <option value="PDA">PDA 사용</option>
+                                </select></div>
+                            <div class="col-md-4"><label class="form-label small fw-bold">관찰 방법</label><select
+                                    name="obs_method" id="edit_obs" class="form-select border-2 shadow-none">
+                                    <option value="직접">직접 관찰</option>
+                                    <option value="간접">간접 관찰</option>
+                                </select></div>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6"><label class="form-label small fw-bold">비고</label><textarea name="note"
+                                id="edit_note" class="form-control border-2 shadow-none" rows="2"></textarea></div>
+                        <div class="col-md-6"><label class="form-label small fw-bold">피드백</label><textarea
+                                name="feedback" id="edit_feedback" class="form-control border-2 shadow-none"
+                                rows="2"></textarea></div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 p-3 bg-light"><button type="submit"
+                        class="btn btn-primary w-100 py-3 fw-bold shadow-sm" style="border-radius: 12px;">데이터 수정
+                        완료</button></div>
+            </form>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         const unitData = {{ json_units | tojson | safe }};
-        const elRoot = document.getElementById('sel_root');
-        const elBd = document.getElementById('sel_bd');
-        const elUnit = document.getElementById('sel_unit');
-        function initSelect() {
-            const roots = [...new Set(unitData.map(d => d.root))].sort();
-            elRoot.innerHTML = roots.map(r => `<option value="${r}">${r}</option>`).join('');
-            changeRoot();
-        }
-        function changeRoot() {
-            const buildings = [...new Set(unitData.filter(d => d.root === elRoot.value).map(d => d.building))].sort();
-            elBd.innerHTML = buildings.map(b => `<option value="${b}">${b}</option>`).join('');
-            changeBd();
-        }
-        function changeBd() {
-            const units = unitData.filter(d => d.root === elRoot.value && d.building === elBd.value).map(d => d.unit).sort();
-            elUnit.innerHTML = units.map(u => `<option value="${u}">${u}</option>`).join('');
-        }
-        window.onload = initSelect;
-        const dc = {{ dept_comp | tojson | safe }}, jc = {{ job_comp | tojson | safe }}, tc = {{ time_comp | tojson | safe }};
-        function draw(id, data, color) {
-            new Chart(document.getElementById(id), {
-                type: 'bar', data: { labels: data.map(x => x.label), datasets: [{ data: data.map(x => x.rate), backgroundColor: color }] },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100 } } }
+        const DEPT_ORDER = { "병동": 1, "중환자실": 2, "외래": 3, "검사실": 4, "기타": 5, "응급실": 0 };
+        const jobData = { "의사직": ["교수", "전공의", "인턴"], "간호직": ["간호사"], "보건직": ["임상병리사", "방사선사", "물리치료사", "보건의료정보관리사", "응급구조사"], "조무직": ["간호조무사"], "환자이송직": ["환자이송직"], "약무직": ["약사"], "원무직": ["행정직"] };
+        const qMap = {{ quotas_map | safe }}, vUnitMap = {{ v_unit_stats | safe }};
+
+        function initTabs() { const hash = window.location.hash; if (hash) { const t = document.querySelector(`button[data-bs-target="${hash}"]`); if (t) bootstrap.Tab.getOrCreateInstance(t).show(); } document.querySelectorAll('button[data-bs-toggle="tab"]').forEach(el => { el.addEventListener('shown.bs.tab', (e) => { const url = new URL(window.location); url.hash = e.target.getAttribute('data-bs-target'); history.replaceState(null, null, url.href); }); }); }
+
+        // 봉사자 배정 폼 로직 (왼쪽)
+        function initSelect() { const roots = [...new Set(unitData.map(d => d.root))].sort(); document.getElementById('sel_root').innerHTML = roots.map(r => `<option value="${r}">${r}</option>`).join(''); changeRoot(); renderSortedBadges(); }
+        function changeRoot() { const b = [...new Set(unitData.filter(d => d.root === document.getElementById('sel_root').value).map(d => d.building))].sort(); document.getElementById('sel_bd').innerHTML = b.map(x => `<option value="${x}">${x}</option>`).join(''); changeBd(); }
+        function changeBd() { let u = unitData.filter(d => d.root === document.getElementById('sel_root').value && d.building === document.getElementById('sel_bd').value).map(d => d.unit); u.sort((a, b) => a.localeCompare(b, undefined, { numeric: true })); document.getElementById('sel_unit').innerHTML = u.map(x => `<option value="${document.getElementById('sel_bd').value}|${x}">${x}</option>`).join(''); }
+
+        // ✅ 비상 부서 배지 생성 로직 복구 및 노란색(is_emergency=1) 판단 추가
+        function renderSortedBadges() {
+            document.querySelectorAll('.unit-badge-container').forEach(container => {
+                const vName = container.getAttribute('data-vname'), rawUnits = container.getAttribute('data-units');
+                if (!rawUnits) return;
+                let data = rawUnits.split(',').map(str => {
+                    let bldg, uName; if (str.includes('|')) { const p = str.split('|'); bldg = p[0]; uName = p[1]; } else { uName = str; const m = unitData.find(d => d.unit === uName); bldg = m ? m.building : ""; }
+                    const info = unitData.find(d => d.unit === uName && d.building === bldg); const root = info ? info.root : '기타';
+                    // info.is_emergency가 1이면 참(true)으로 간주
+                    const isEmer = info ? (info.is_emergency == 1) : false;
+                    return { name: str, display: (root === '병동' || root === '중환자실' || root === '응급실') ? uName : (bldg ? bldg + ' ' : '') + uName, dept: root, order: info ? DEPT_ORDER[root] : 99, isEmergency: isEmer };
+                });
+                data.sort((a, b) => { if (a.order !== b.order) return a.order - b.order; return a.display.localeCompare(b.display, undefined, { numeric: true }); });
+
+                // isEmergency 값에 따라 'badge-emergency-unit' 노란색 스타일 적용
+                container.innerHTML = data.map(b => `<span class="badge ${b.isEmergency ? 'badge-emergency-unit' : 'badge-' + b.dept} unit-badge shadow-sm">${b.display}<span class="btn-remove-unit" onclick="removeUnit('${vName}','${b.name}')">×</span></span>`).join('');
             });
         }
-        draw('c_dept', dc, '#5FA8D3'); draw('c_job', jc, '#274C77'); drawBar = draw; drawBar('c_time', tc, '#118AB2');
-        const allUnits = {{ units | tojson | safe }};
-        function showDetail(vName) {
-            const modal = new bootstrap.Modal(document.getElementById('detailModal'));
-            document.getElementById('mTitle').innerText = vName + " 실적";
-            const myUnits = allUnits.filter(u => u.assigned_vols && u.assigned_vols.includes(vName));
-            let html = '<table class="table small"><thead><tr><th>부서</th><th>실적</th><th>율</th></tr></thead><tbody>';
-            myUnits.forEach(u => { html += `<tr><td>${u.unit_name}</td><td>${u.current_count}/${u.target_count}</td><td>${u.rate}%</td></tr>`; });
-            modal.show(); document.getElementById('mBody').innerHTML = html + '</tbody></table>';
+
+        // 수정 팝업 3단계 연동
+        function updateEditBd(targetBldg = null) {
+            const root = document.getElementById('edit_root').value;
+            const bldgs = [...new Set(unitData.filter(d => d.root === root).map(d => d.building))].sort();
+            const elBd = document.getElementById('edit_bd');
+            elBd.innerHTML = bldgs.map(x => `<option value="${x}">${x}</option>`).join('');
+            if (targetBldg) elBd.value = targetBldg;
+            updateEditUnit();
         }
+        function updateEditUnit(targetUnit = null) {
+            const root = document.getElementById('edit_root').value;
+            const bd = document.getElementById('edit_bd').value;
+            let units = unitData.filter(d => d.root === root && d.building === bd).map(d => d.unit);
+            units.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+            const elUnit = document.getElementById('edit_unit_select');
+            elUnit.innerHTML = units.map(x => `<option value="${bd}|${x}">${x}</option>`).join('');
+            if (targetUnit) elUnit.value = bd + "|" + targetUnit;
+        }
+
+        function openEditModal(btn) {
+            const d = btn.dataset;
+            document.getElementById('edit_id').value = d.id;
+            document.getElementById('edit_v_name').value = d.vname;
+            document.getElementById('edit_name').value = d.empname;
+            document.getElementById('edit_job').value = d.jobcat;
+            document.getElementById('edit_timing').value = d.timing;
+
+            const roots = [...new Set(unitData.map(x => x.root))].sort();
+            document.getElementById('edit_root').innerHTML = roots.map(r => `<option value="${r}">${r}</option>`).join('');
+
+            const currentInfo = unitData.find(x => x.unit === d.unit && x.building === d.bldg);
+            if (currentInfo) {
+                document.getElementById('edit_root').value = currentInfo.root;
+                updateEditBd(d.bldg);
+                updateEditUnit(d.unit);
+            } else {
+                const fallback = unitData.find(x => x.unit.includes(d.unit) || d.unit.includes(x.unit));
+                if (fallback) {
+                    document.getElementById('edit_root').value = fallback.root;
+                    updateEditBd(fallback.building);
+                    updateEditUnit(d.unit);
+                }
+            }
+
+            document.getElementById('edit_name_ok').value = d.nameok;
+            document.getElementById('edit_id_ok').value = d.idok;
+            document.getElementById('edit_obs').value = d.obs;
+            document.getElementById('edit_procedure').value = d.procedure;
+            document.getElementById('edit_note').value = d.note;
+            document.getElementById('edit_feedback').value = d.feedback;
+
+            const subSelect = document.getElementById('edit_job_sub');
+            subSelect.innerHTML = jobData[d.jobcat] ? jobData[d.jobcat].map(v => `<option value="${v}">${v}</option>`).join('') : '<option value="">선택</option>';
+            subSelect.value = d.jobsub;
+            document.getElementById('edit_job').onchange = function () {
+                const val = this.value;
+                subSelect.innerHTML = jobData[val] ? jobData[val].map(v => `<option value="${v}">${v}</option>`).join('') : '<option value="">선택</option>';
+            };
+            new bootstrap.Modal(document.getElementById('editModal')).show();
+        }
+
+        function drawCharts() {
+            const opt = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } } } };
+            const draw = (id, d, c) => { const ctx = document.getElementById(id); if (ctx) new Chart(ctx, { type: 'bar', data: { labels: d.map(x => x.label), datasets: [{ data: d.map(x => x.rate), backgroundColor: c }] }, options: opt }); };
+            draw('c_dept', {{ dept_comp | tojson | safe }}, '#5FA8D3'); draw('c_job', {{ job_comp | tojson | safe }}, '#274C77'); draw('c_time', {{ time_comp | tojson | safe }}, '#118AB2');
+        }
+        function removeUnit(v, u) { if (confirm(`삭제?`)) { const fd = new FormData(); fd.append('v_name', v); fd.append('unit_name', u); fetch('/survey/remove_unit', { method: 'POST', body: fd }).then(r => location.reload()); } }
+        function deleteRecord(id, page, search) { if (confirm("삭제?")) location.href = `/survey/delete_record/${id}?page=${page}&search=${search}#review`; }
+        function showDetail(vName, rawUnits, total, target, success, rate) {
+            const modal = new bootstrap.Modal(document.getElementById('detailModal'));
+            document.getElementById('mTitle').innerHTML = `<i class="bi bi-person-circle me-2"></i>${vName} 봉사자 상세 성적표`;
+            let html = `<div class="bg-light p-4 border-bottom text-dark"><div class="row g-3"><div class="col-6"><div class="card p-3 shadow-sm border-0"><small class="text-muted">전체 시행/할당</small><div class="h5 fw-bold m-0">${total} / ${target}건</div></div></div><div class="col-6"><div class="card p-3 shadow-sm border-0"><small class="text-muted">전체 달성률</small><div class="h5 fw-bold m-0 text-primary">${rate}%</div></div></div><div class="col-12"><div class="card p-3 shadow-sm border-success border-2 bg-success bg-opacity-10"><div class="d-flex justify-content-between"><span>환자확인 성공 건수:</span><b class="text-success h5 m-0">${success}건</b></div></div></div></div></div><div class="p-4"><h6 class="fw-bold mb-3"><i class="bi bi-hospital me-2"></i>배정 부서별 세부 실적</h6><div class="list-group list-group-flush border rounded-3 overflow-hidden">`;
+            if (rawUnits) {
+                rawUnits.split(',').forEach(str => {
+                    let b, u; if (str.includes('|')) { const p = str.split('|'); b = p[0]; u = p[1]; } else { u = str; const m = unitData.find(d => d.unit === u); b = m ? m.building : ""; }
+                    const uKey = `${vName}_${b}|${u}`, stats = vUnitMap[uKey] || { cnt: 0, ok_cnt: 0 }, uTarget = qMap[u + '_' + b] || 0;
+                    html += `<div class="list-group-item py-3 px-4"><div class="d-flex justify-content-between align-items-center"><div><small class="text-muted">${b}</small><span class="fw-bold d-block text-dark">${u}</span></div><div class="text-end text-dark"><div class="fw-bold text-primary">시행 ${stats.cnt} / 목표 ${uTarget}건</div><small class="text-success fw-bold">성공 ${stats.ok_cnt}건</small></div></div></div>`;
+                });
+            } else { html += '<div class="p-5 text-center text-muted">배정된 부서가 없습니다.</div>'; }
+            document.getElementById('mBody').innerHTML = html + '</tbody></table>'; modal.show();
+        }
+
+        function applyRiskFilter() {
+            const cut1 = Number(document.getElementById('riskCut1').value || 50);
+            const cut2 = Number(document.getElementById('riskCut2').value || 70);
+            const cut3 = Number(document.getElementById('riskCut3').value || 90);
+
+            if (!(cut1 < cut2 && cut2 < cut3)) {
+                alert('구간 값은 구간1 < 구간2 < 구간3 이어야 합니다.');
+                return;
+            }
+
+            document.getElementById('riskLabel1').textContent = `0~${cut1}%`;
+            document.getElementById('riskLabel2').textContent = `${cut1}~${cut2}%`;
+            document.getElementById('riskLabel3').textContent = `${cut2}~${cut3}%`;
+            document.getElementById('riskLabel4').textContent = `${cut3}~100%`;
+
+            let c1 = 0, c2 = 0, c3 = 0, c4 = 0, unobserved = 0;
+
+            document.querySelectorAll('#riskTable tbody tr').forEach(row => {
+                const compliance = Number(row.dataset.compliance || 0);
+                const current = Number(row.dataset.current || 0);
+
+                const bandEl = row.querySelector('.risk-band-label');
+                const observedEl = row.querySelector('.risk-observed-label');
+
+                row.classList.remove(
+                    'risk-row-danger',
+                    'risk-row-warning',
+                    'risk-row-primary',
+                    'risk-row-success',
+                    'risk-row-secondary'
+                );
+
+                if (current === 0) {
+                    unobserved++;
+                    row.dataset.observed = 'unobserved';
+                    observedEl.textContent = '미관찰';
+                    observedEl.className = 'badge bg-secondary risk-observed-label';
+                    row.classList.add('risk-row-secondary');
+                } else {
+                    row.dataset.observed = 'observed';
+                    observedEl.textContent = '관찰됨';
+                    observedEl.className = 'badge bg-light text-dark border risk-observed-label';
+                }
+
+                if (compliance < cut1) {
+                    row.dataset.band = 'band1';
+                    bandEl.textContent = `0~${cut1}%`;
+                    bandEl.className = 'badge bg-danger risk-band-label';
+                    if (current > 0) row.classList.add('risk-row-danger');
+                    c1++;
+                } else if (compliance < cut2) {
+                    row.dataset.band = 'band2';
+                    bandEl.textContent = `${cut1}~${cut2}%`;
+                    bandEl.className = 'badge bg-warning text-dark risk-band-label';
+                    if (current > 0) row.classList.add('risk-row-warning');
+                    c2++;
+                } else if (compliance < cut3) {
+                    row.dataset.band = 'band3';
+                    bandEl.textContent = `${cut2}~${cut3}%`;
+                    bandEl.className = 'badge bg-primary risk-band-label';
+                    if (current > 0) row.classList.add('risk-row-primary');
+                    c3++;
+                } else {
+                    row.dataset.band = 'band4';
+                    bandEl.textContent = `${cut3}~100%`;
+                    bandEl.className = 'badge bg-success risk-band-label';
+                    if (current > 0) row.classList.add('risk-row-success');
+                    c4++;
+                }
+
+                row.classList.remove('filtered-out');
+            });
+
+            document.getElementById('riskCount1').textContent = c1;
+            document.getElementById('riskCount2').textContent = c2;
+            document.getElementById('riskCount3').textContent = c3;
+            document.getElementById('riskCount4').textContent = c4;
+            document.getElementById('riskUnobserved').textContent = unobserved;
+
+            resetRiskFilter();
+            bindRiskCardEvents();
+        }
+
+        function bindRiskCardEvents() {
+            document.querySelectorAll('.risk-summary-card').forEach(card => {
+                card.onclick = () => {
+                    const filter = card.dataset.filter;
+
+                    document.querySelectorAll('.risk-summary-card').forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+
+                    document.querySelectorAll('#riskTable tbody tr').forEach(row => {
+                        const rowBand = row.dataset.band;
+                        const rowObserved = row.dataset.observed;
+
+                        let show = false;
+
+                        if (filter === 'unobserved') {
+                            show = rowObserved === 'unobserved';
+                        } else {
+                            show = rowBand === filter;
+                        }
+
+                        row.classList.toggle('filtered-out', !show);
+                    });
+                };
+            });
+        }
+
+        function resetRiskFilter() {
+            document.querySelectorAll('.risk-summary-card').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('#riskTable tbody tr').forEach(row => {
+                row.classList.remove('filtered-out');
+            });
+        }
+
+
+        window.onload = () => {
+            initTabs();
+            initSelect();
+            drawCharts();
+            applyRiskFilter();
+        };
+
     </script>
 </body>
 
