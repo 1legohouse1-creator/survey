@@ -404,6 +404,87 @@ def manage_master_unit():
         conn.execute('INSERT OR REPLACE INTO quotas (unit_name, parent_dept, building, target_count, is_emergency) VALUES (?, ?, ?, ?, 1)', (unit, cat, bldg, target))
     return redirect(url_for('admin_panel') + "#settings")
 
+@app.route('/survey/sync_master_units', methods=['POST'])
+def sync_master_units():
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.row_factory = sqlite3.Row
+
+        # 현재 quotas에 저장된 목표수 / 비상 여부 보존
+        existing_rows = conn.execute(
+            'SELECT unit_name, building, target_count, is_emergency FROM quotas'
+        ).fetchall()
+
+        existing_map = {
+            (r['unit_name'], r['building']): {
+                'target_count': r['target_count'],
+                'is_emergency': r['is_emergency']
+            }
+            for r in existing_rows
+        }
+
+        # quotas 전체 비우기
+        conn.execute('DELETE FROM quotas')
+
+        # app.py의 MASTER_UNITS 기준으로 다시 채우기
+        for unit_name, parent_dept, building in MASTER_UNITS:
+            saved = existing_map.get((unit_name, building), {})
+            target_count = saved.get('target_count', 10)
+            is_emergency = saved.get('is_emergency', 0)
+
+            conn.execute(
+                '''
+                INSERT INTO quotas (unit_name, parent_dept, building, target_count, is_emergency)
+                VALUES (?, ?, ?, ?, ?)
+                ''',
+                (unit_name, parent_dept, building, target_count, is_emergency)
+            )
+
+        # MASTER_UNITS에 없는 기존 "비상 부서"는 유지하고 싶으면 아래 블록 유지
+        # 유지하기 싫으면 이 블록은 지워도 됨
+        for (unit_name, building), saved in existing_map.items():
+            if not any(m[0] == unit_name and m[2] == building for m in MASTER_UNITS):
+                # 기존 quotas에서 is_emergency=1 이었던 사용자 추가 부서만 유지
+                if saved.get('is_emergency', 0) == 1:
+                    parent = conn.execute(
+                        'SELECT parent_dept FROM quotas WHERE unit_name=? AND building=?',
+                        (unit_name, building)
+                    ).fetchone()
+                    # 이미 quotas를 비운 상태라 parent는 없으므로 기존 MASTER_UNITS에 없는 경우는
+                    # 일단 "기타"로 저장하지 말고 생략하는 편이 더 안전
+                    pass
+
+        # volunteers.assigned_unit에서 없는 유닛 제거
+        valid_units = {f"{b}|{u}" for u, _, b in MASTER_UNITS}
+        volunteers = conn.execute('SELECT id, assigned_unit FROM volunteers').fetchall()
+
+        for v in volunteers:
+            assigned = [x.strip() for x in (v['assigned_unit'] or '').split(',') if x.strip()]
+            cleaned = [x for x in assigned if x in valid_units]
+            conn.execute(
+                'UPDATE volunteers SET assigned_unit=? WHERE id=?',
+                (",".join(cleaned), v['id'])
+            )
+
+    return redirect(url_for('admin_panel') + "#settings")
+
+
+@app.route('/survey/reset_surveys_and_assignments', methods=['POST'])
+def reset_surveys_and_assignments():
+    password = request.form.get('confirm_password', '')
+
+    if password != ADMIN_PASSWORD:
+        return "<script>alert('비밀번호가 올바르지 않습니다.'); window.location.href='/survey/admin_panel#settings';</script>"
+
+    with sqlite3.connect(DB_PATH) as conn:
+        # 응답 전체 삭제
+        conn.execute('DELETE FROM surveys')
+
+        # 봉사자 배정 초기화 (이름 목록은 유지)
+        conn.execute('UPDATE volunteers SET assigned_unit = ""')
+
+    return "<script>alert('응답과 봉사자 배정이 초기화되었습니다.'); window.location.href='/survey/admin_panel#settings';</script>"
+
+
 @app.route('/survey/delete_master_unit')
 def delete_master_unit():
     unit = request.args.get('unit')

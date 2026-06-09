@@ -257,6 +257,112 @@
         .risk-row-secondary {
             background-color: #f1f3f5 !important;
         }
+
+        .settings-grid-wide .left-panel {
+            flex: 0 0 30%;
+            max-width: 30%;
+        }
+
+        .settings-grid-wide .right-panel {
+            flex: 0 0 70%;
+            max-width: 70%;
+        }
+
+        .master-toolbar {
+            display: flex;
+            gap: 10px;
+            align-items: end;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .master-toolbar .filter-box {
+            min-width: 150px;
+            flex: 1 1 150px;
+        }
+
+        .master-toolbar .search-box {
+            min-width: 220px;
+            flex: 2 1 220px;
+        }
+
+        .master-table-wrap {
+            max-height: 620px;
+            overflow: auto;
+            border-radius: 12px;
+        }
+
+        .master-sortable {
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .master-sortable:hover {
+            color: var(--primary);
+        }
+
+        .master-sort-indicator {
+            font-size: 0.75rem;
+            margin-left: 4px;
+            color: #6c757d;
+        }
+
+        .master-hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 991px) {
+
+            .settings-grid-wide .left-panel,
+            .settings-grid-wide .right-panel {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+
+            .master-table-wrap {
+                max-height: 420px;
+            }
+        }
+
+
+        .settings-tall-box {
+            min-height: 420px !important;
+        }
+
+        .settings-mid-box {
+            min-height: 520px !important;
+        }
+
+        .assignment-unit-select {
+            height: 260px !important;
+        }
+
+        .assignment-status-wrap {
+            max-height: 420px !important;
+            overflow: auto;
+        }
+
+        @media (max-width: 991px) {
+
+            .settings-tall-box,
+            .settings-mid-box {
+                min-height: auto !important;
+            }
+
+            .assignment-status-wrap {
+                max-height: 280px !important;
+            }
+
+            .assignment-unit-select {
+                height: 180px !important;
+            }
+        }
+
+        .reset-danger-box {
+            border: 1px solid rgba(220, 53, 69, 0.2);
+            background: #fff;
+        }
     </style>
 </head>
 
@@ -828,16 +934,17 @@
             </div>
 
             <div class="tab-pane fade" id="settings">
-                <div class="row g-4 font-compact">
-                    <div class="col-lg-4">
-                        <div class="chart-box" style="min-height: auto;">
+                <div class="row g-4 font-compact settings-grid-wide">
+                    <div class="col-lg-4 left-panel">
+                        <div class="chart-box settings-tall-box">
                             <h6 class="fw-bold text-primary mb-3">👤 봉사자에게 부서 배정</h6>
                             <form action="/survey/add_v" method="POST">
                                 <input type="text" name="name" class="form-control mb-2" placeholder="봉사자 성함" required>
                                 <select id="sel_root" class="form-select mb-2" onchange="changeRoot()"></select>
                                 <select id="sel_bd" class="form-select mb-2" onchange="changeBd()"></select>
-                                <select name="unit" id="sel_unit" class="form-select mb-3" multiple
-                                    style="height: 150px;" required></select>
+                                <select name="unit" id="sel_unit" class="form-select mb-3 assignment-unit-select"
+                                    multiple required></select>
+
                                 <button type="submit" class="btn btn-primary w-100 py-2">배정 완료</button>
                             </form>
                         </div>
@@ -860,11 +967,27 @@
                                 <button type="submit" class="btn btn-danger w-100 py-2">등록</button>
                             </form>
                         </div>
+
+                        <div class="chart-box mt-4" style="min-height: auto;">
+                            <h6 class="fw-bold text-danger mb-3">🗑️ 응답 + 배정 초기화</h6>
+                            <div class="alert alert-warning small mb-3">
+                                <b>주의:</b> 설문 응답 전체와 봉사자 배정이 초기화됩니다.<br>
+                                봉사자 이름 목록과 부서 마스터는 유지됩니다.
+                            </div>
+
+                            <form action="/survey/reset_surveys_and_assignments" method="POST"
+                                onsubmit="return confirm('정말로 응답과 봉사자 배정을 초기화할까요? 이 작업은 되돌리기 어렵습니다.');">
+                                <label class="form-label small fw-bold">관리자 비밀번호 재확인</label>
+                                <input type="password" name="confirm_password" class="form-control mb-3"
+                                    placeholder="비밀번호 입력" required>
+                                <button type="submit" class="btn btn-danger w-100 py-2">응답 + 배정 초기화 실행</button>
+                            </form>
+                        </div>
                     </div>
-                    <div class="col-lg-8">
-                        <div class="chart-box" style="min-height: auto;">
+                    <div class="col-lg-8 right-panel">
+                        <div class="chart-box settings-mid-box">
                             <h6 class="fw-bold mb-3">📋 배정 현황</h6>
-                            <div class="table-responsive" style="max-height: 250px;">
+                            <div class="table-responsive assignment-status-wrap">
                                 <table class="table table-hover small">
                                     <thead>
                                         <tr class="table-light">
@@ -893,54 +1016,112 @@
                                 </table>
                             </div>
                         </div>
-                        <div class="chart-box mt-4" style="min-height: auto;">
-                            <div class="d-flex justify-content-between mb-3">
-                                <h6 class="fw-bold m-0">부서 마스터 (비상 부서 노랑 강조)</h6>
+
+
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                            <h6 class="fw-bold m-0">부서 마스터 (비상 부서 노랑 강조)</h6>
+                            <div class="d-flex gap-2">
+                                <form action="/survey/sync_master_units" method="POST"
+                                    onsubmit="return confirm('현재 app.py 기준으로 부서 마스터와 봉사자 배정을 동기화할까요? 옛 부서 배정은 제거될 수 있습니다.');">
+                                    <button type="submit" class="btn btn-outline-primary btn-sm">🔄 부서 마스터 동기화</button>
+                                </form>
                                 <button type="submit" form="all_quota_form" class="btn btn-dark btn-sm">💾 일괄
                                     저장</button>
                             </div>
-                            <div class="table-responsive" style="max-height: 400px;">
-                                <form id="all_quota_form" action="/survey/update_all_quotas" method="POST">
-                                    <table class="table table-sm table-hover table-optimized">
-                                        <thead>
-                                            <tr class="table-light">
-                                                <th>동</th>
-                                                <th>대분류</th>
-                                                <th>부서명</th>
-                                                <th>목표수</th>
-                                                <th>삭제</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {% for u in units %}
-                                            <tr class="{{ 'emergency-row' if u.is_emergency == 1 else '' }}">
-                                                <td><small>{{ u.building }}</small><input type="hidden"
-                                                        name="buildings[]" value="{{ u.building }}"></td>
-                                                <td><span class="badge badge-{{ u.parent_dept }}">{{ u.parent_dept
-                                                        }}</span></td>
-                                                <td class="fw-bold text-secondary">{{ u.unit_name }}{% if u.is_emergency
-                                                    == 1 %}<span class="badge bg-danger ms-1"
-                                                        style="font-size:0.6rem">비상</span>{% endif %}<input
-                                                        type="hidden" name="unit_names[]" value="{{ u.unit_name }}">
-                                                </td>
-                                                <td><input type="number" name="target_counts[]"
-                                                        class="form-control form-control-sm text-center fw-bold"
-                                                        value="{{ u.target_count }}"></td>
-                                                <td class="text-center"><a
-                                                        href="/survey/delete_master_unit?unit={{ u.unit_name }}&bldg={{ u.building }}"
-                                                        class="text-danger" onclick="return confirm('삭제?')"><i
-                                                            class="bi bi-x-circle"></i></a></td>
-                                            </tr>
-                                            {% endfor %}
-                                        </tbody>
-                                    </table>
-                                </form>
+                        </div>
+
+                        <div class="master-toolbar">
+                            <div class="filter-box">
+                                <label class="form-label small fw-bold">동 필터</label>
+                                <select id="masterBuildingFilter" class="form-select form-select-sm"
+                                    onchange="applyMasterFilters()">
+                                    <option value="">전체</option>
+                                </select>
                             </div>
+
+                            <div class="filter-box">
+                                <label class="form-label small fw-bold">대분류 필터</label>
+                                <select id="masterDeptFilter" class="form-select form-select-sm"
+                                    onchange="applyMasterFilters()">
+                                    <option value="">전체</option>
+                                    <option value="응급실">응급실</option>
+                                    <option value="병동">병동</option>
+                                    <option value="중환자실">중환자실</option>
+                                    <option value="외래">외래</option>
+                                    <option value="검사실">검사실</option>
+                                    <option value="기타">기타</option>
+                                </select>
+                            </div>
+
+                            <div class="search-box">
+                                <label class="form-label small fw-bold">부서명 검색</label>
+                                <input id="masterSearchFilter" type="text" class="form-control form-control-sm"
+                                    placeholder="예: 호흡기, 5A, MRI" oninput="applyMasterFilters()">
+                            </div>
+                        </div>
+
+                        <div class="master-table-wrap">
+                            <form id="all_quota_form" action="/survey/update_all_quotas" method="POST">
+                                <table class="table table-sm table-hover table-optimized mb-0" id="masterTable">
+                                    <thead class="table-light sticky-top">
+                                        <tr>
+                                            <th class="master-sortable" onclick="sortMasterTable('building')">
+                                                동<span class="master-sort-indicator" id="sort-building"></span>
+                                            </th>
+                                            <th class="master-sortable" onclick="sortMasterTable('dept')">
+                                                대분류<span class="master-sort-indicator" id="sort-dept"></span>
+                                            </th>
+                                            <th class="master-sortable" onclick="sortMasterTable('unit')">
+                                                부서명<span class="master-sort-indicator" id="sort-unit"></span>
+                                            </th>
+                                            <th class="master-sortable" onclick="sortMasterTable('target')">
+                                                목표수<span class="master-sort-indicator" id="sort-target"></span>
+                                            </th>
+                                            <th>삭제</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for u in units %}
+                                        <tr class="{{ 'emergency-row' if u.is_emergency == 1 else '' }}"
+                                            data-building="{{ u.building }}" data-dept="{{ u.parent_dept }}"
+                                            data-unit="{{ u.unit_name }}" data-target="{{ u.target_count }}">
+                                            <td>
+                                                <small>{{ u.building }}</small>
+                                                <input type="hidden" name="buildings[]" value="{{ u.building }}">
+                                            </td>
+                                            <td>
+                                                <span class="badge badge-{{ u.parent_dept }}">{{ u.parent_dept
+                                                    }}</span>
+                                            </td>
+                                            <td class="fw-bold text-secondary">
+                                                {{ u.unit_name }}
+                                                {% if u.is_emergency == 1 %}
+                                                <span class="badge bg-danger ms-1" style="font-size:0.6rem">비상</span>
+                                                {% endif %}
+                                                <input type="hidden" name="unit_names[]" value="{{ u.unit_name }}">
+                                            </td>
+                                            <td>
+                                                <input type="number" name="target_counts[]"
+                                                    class="form-control form-control-sm text-center fw-bold"
+                                                    value="{{ u.target_count }}">
+                                            </td>
+                                            <td class="text-center">
+                                                <a href="/survey/delete_master_unit?unit={{ u.unit_name }}&bldg={{ u.building }}"
+                                                    class="text-danger" onclick="return confirm('삭제?')">
+                                                    <i class="bi bi-x-circle"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </form>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
     </div>
 
     <div class="modal fade" id="detailModal" tabindex="-1">
@@ -1291,11 +1472,146 @@
         }
 
 
+        let masterSortState = {
+            key: '',
+            direction: 'asc'
+        };
+
+        function naturalUnitKey(value) {
+            const v = (value || '').trim();
+
+            let m = v.match(/^(\d+)([A-Za-z가-힣]*)$/);
+            if (m) {
+                return [0, Number(m[1]), m[2] || ''];
+            }
+
+            m = v.match(/^(\d+)동\s*(\d+)층/);
+            if (m) {
+                return [1, Number(m[1]), Number(m[2]), v];
+            }
+
+            return [9, v];
+        }
+
+        function compareMixed(a, b) {
+            const ax = Array.isArray(a) ? a : [a];
+            const bx = Array.isArray(b) ? b : [b];
+            const len = Math.max(ax.length, bx.length);
+
+            for (let i = 0; i < len; i++) {
+                const av = ax[i];
+                const bv = bx[i];
+
+                if (av === undefined && bv === undefined) return 0;
+                if (av === undefined) return -1;
+                if (bv === undefined) return 1;
+
+                if (typeof av === 'number' && typeof bv === 'number') {
+                    if (av !== bv) return av - bv;
+                } else {
+                    const cmp = String(av).localeCompare(String(bv), undefined, { numeric: true });
+                    if (cmp !== 0) return cmp;
+                }
+            }
+            return 0;
+        }
+
+        function initMasterFilters() {
+            const buildingSelect = document.getElementById('masterBuildingFilter');
+            const rows = [...document.querySelectorAll('#masterTable tbody tr')];
+            const buildings = [...new Set(rows.map(r => r.dataset.building).filter(Boolean))];
+
+            buildings.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+            buildingSelect.innerHTML = '<option value="">전체</option>' +
+                buildings.map(b => `<option value="${b}">${b}</option>`).join('');
+        }
+
+        function applyMasterFilters() {
+            const building = document.getElementById('masterBuildingFilter').value.trim();
+            const dept = document.getElementById('masterDeptFilter').value.trim();
+            const search = document.getElementById('masterSearchFilter').value.trim().toLowerCase();
+
+            document.querySelectorAll('#masterTable tbody tr').forEach(row => {
+                const rowBuilding = (row.dataset.building || '').trim();
+                const rowDept = (row.dataset.dept || '').trim();
+                const rowUnit = (row.dataset.unit || '').trim().toLowerCase();
+
+                const matchBuilding = !building || rowBuilding === building;
+                const matchDept = !dept || rowDept === dept;
+                const matchSearch = !search || rowUnit.includes(search);
+
+                row.classList.toggle('master-hidden', !(matchBuilding && matchDept && matchSearch));
+            });
+        }
+
+        function clearSortIndicators() {
+            document.querySelectorAll('.master-sort-indicator').forEach(el => {
+                el.textContent = '';
+            });
+        }
+
+        function sortMasterTable(key) {
+            const tbody = document.querySelector('#masterTable tbody');
+            const rows = [...tbody.querySelectorAll('tr')];
+
+            if (masterSortState.key === key) {
+                masterSortState.direction = masterSortState.direction === 'asc' ? 'desc' : 'asc';
+            } else {
+                masterSortState.key = key;
+                masterSortState.direction = 'asc';
+            }
+
+            rows.sort((ra, rb) => {
+                let a, b;
+
+                if (key === 'building') {
+                    a = ra.dataset.building || '';
+                    b = rb.dataset.building || '';
+                } else if (key === 'dept') {
+                    const deptOrder = { "응급실": 0, "병동": 1, "중환자실": 2, "외래": 3, "검사실": 4, "기타": 5 };
+                    a = [deptOrder[ra.dataset.dept] ?? 99, ra.dataset.dept || ''];
+                    b = [deptOrder[rb.dataset.dept] ?? 99, rb.dataset.dept || ''];
+                } else if (key === 'unit') {
+                    a = naturalUnitKey(ra.dataset.unit || '');
+                    b = naturalUnitKey(rb.dataset.unit || '');
+                } else if (key === 'target') {
+                    a = Number(ra.dataset.target || 0);
+                    b = Number(rb.dataset.target || 0);
+                }
+
+                const cmp = compareMixed(a, b);
+                return masterSortState.direction === 'asc' ? cmp : -cmp;
+            });
+
+            rows.forEach(row => tbody.appendChild(row));
+
+            clearSortIndicators();
+            const indicator = document.getElementById(`sort-${key}`);
+            if (indicator) {
+                indicator.textContent = masterSortState.direction === 'asc' ? '▲' : '▼';
+            }
+
+            applyMasterFilters();
+        }
+
+        document.addEventListener('input', function (e) {
+            if (e.target.matches('#masterTable input[name="target_counts[]"]')) {
+                const row = e.target.closest('tr');
+                if (row) {
+                    row.dataset.target = e.target.value || 0;
+                }
+            }
+        });
+
+
         window.onload = () => {
             initTabs();
             initSelect();
             drawCharts();
             applyRiskFilter();
+            initMasterFilters();
+            applyMasterFilters();
         };
 
     </script>
